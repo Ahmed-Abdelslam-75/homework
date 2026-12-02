@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 4-4 &middot; The Iterative Improvement Process for Websites</title>
+<meta name="description" content="The Study Companion for Lesson 4-4 on screen, with a button on every part that explains it a different way.">
+<meta name="theme-color" content="#0B1437">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1437'/%3E%3Crect x='13' y='34' width='9' height='17' rx='2' fill='%2327E1C1' opacity='.5'/%3E%3Crect x='27' y='25' width='9' height='26' rx='2' fill='%2327E1C1' opacity='.75'/%3E%3Crect x='41' y='15' width='9' height='36' rx='2' fill='%2327E1C1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#16213E;--navy:#0B1437;--teal:#0E7C66;--amber:#A2620A;--red:#B3261E;--line:#C7D0E0;
+      --soft:#F5F7FC;--muted:#5E6C8A;--page:#FFFFFF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9EDF5;color:var(--ink);font-family:Georgia,"Times New Roman",serif;
+     font-size:17px;line-height:1.72}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.top-in{max-width:720px;margin:0 auto;padding:10px 18px;display:flex;align-items:baseline;gap:10px}
+.top .ls{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.14em;color:#8FE8D8}
+.top .nm{font-size:15px}
+.bar{height:3px;background:#22305F}
+.bar i{display:block;height:100%;width:0;background:#27E1C1;transition:width .15s linear}
+.sheet{max-width:720px;margin:0 auto;background:var(--page);min-height:100vh;
+       padding:0 22px 48px;box-shadow:0 0 28px rgba(11,20,55,.12)}
+.cover{padding:30px 0 6px;border-bottom:3px solid var(--navy);margin-bottom:20px}
+.cover .k{font-family:Cambria,Georgia,serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+          color:var(--teal);font-weight:bold}
+.cover h1{font-family:Cambria,Georgia,serif;font-size:27px;line-height:1.25;margin:6px 0 4px;color:var(--navy)}
+.cover .s{color:var(--muted);font-size:15px;margin:0}
+.howto{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:13px 15px;
+       margin:16px 0 4px;direction:rtl;text-align:right;font-family:Tajawal,"Segoe UI",Arial,sans-serif;
+       font-size:15.5px;line-height:1.85}
+.howto b{color:var(--teal)}
+
+.blk{padding:16px 0 4px;border-bottom:1px solid #E8ECF4}
+.blk:last-of-type{border-bottom:0}
+h2{font-family:Cambria,Georgia,serif;font-size:20px;color:var(--navy);margin:0 0 9px;line-height:1.35}
+h3.sub{font-family:Cambria,Georgia,serif;font-size:18px;color:var(--navy);margin:22px 0 9px;
+  padding-top:14px;border-top:1px solid #E8ECF4;line-height:1.35}
+.kick{font-size:13.5px;color:var(--muted);font-style:italic;margin:0 0 8px}
+.blk p{margin:0 0 11px}
+.blk p:last-child{margin-bottom:0}
+.blk b{color:var(--navy)}
+ul,ol{margin:0 0 11px;padding-left:22px}
+li{margin-bottom:7px}
+ol.circ{list-style:none;counter-reset:c;padding-left:0;padding-right:0}
+ol.circ li{counter-increment:c;padding-left:0;padding-inline-start:30px;position:relative}
+ol.circ li::before{content:counter(c);position:absolute;inset-inline-start:0;top:2px;width:20px;
+  height:20px;border-radius:50%;background:var(--navy);color:#fff;font-family:Cambria,serif;
+  font-size:12px;display:flex;align-items:center;justify-content:center}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#EEF2FA;font-family:Cambria,serif;color:var(--navy);font-size:14.5px}
+td.k{font-weight:bold;color:var(--navy)}
+table.terms td.k{width:32%}
+td .sm{font-weight:normal;color:var(--muted);font-size:13.5px}
+.gq{font-style:italic;color:var(--teal);font-size:18px;border-left:3px solid var(--teal);
+    padding-left:12px;margin:0 0 12px}
+.kf{background:#EFFAF6;border:1px solid #A9DDCC;border-radius:8px;padding:10px 13px;font-size:16px}
+.kf b{color:var(--teal)}
+.q{font-weight:bold;color:var(--navy)}
+.ans{background:var(--soft);border-left:3px solid var(--teal);padding:10px 13px;border-radius:0 8px 8px 0;
+     font-size:16px;margin-top:10px}
+.ans ol{padding-left:20px}
+.ans table{margin:10px 0;font-size:15px}
+.note,.cap{color:var(--muted);font-size:14px;font-style:italic}
+p.ar{direction:rtl;text-align:right;font-family:Tajawal,"Segoe UI",Arial,sans-serif;font-size:16px;
+     line-height:1.9;color:var(--ink);background:#F4F6FB;border-radius:8px;padding:10px 13px}
+figure{margin:12px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{text-align:center;color:var(--muted);font-size:14px;font-style:italic;margin-top:6px;
+  direction:rtl;font-family:Tajawal,"Segoe UI",Arial,sans-serif}
+
+/* An English term sitting inside an Arabic sentence. Without its own direction and isolation,
+   "A/B testing" and "PV (Page View)" are reordered by the bidi algorithm and come out reversed. */
+p.ar .k,.way .k,figcaption .k{font-family:ui-monospace,Consolas,monospace;font-size:.9em;
+  font-weight:700;direction:ltr;unicode-bidi:isolate}
+p.ar .k{color:var(--navy)}
+.way .k{color:#7A5214}
+
+.qbox{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:13px 0}
+.qbox.new{border-color:#A9DDCC;background:#FCFEFD}
+.tag{display:inline-block;font-family:ui-monospace,monospace;font-size:10.5px;font-weight:bold;
+  letter-spacing:.08em;padding:2px 9px;border-radius:999px;margin:0 0 8px;background:#EEF2FA;
+  color:var(--navy)}
+.tag.new{background:#E8F8F3;color:var(--teal)}
+.qbox p{margin:0 0 9px}
+.qbox p:last-child{margin-bottom:0}
+.ask{margin:12px 0 2px}
+.ask button{font-family:Tajawal,"Segoe UI",Arial,sans-serif;font-size:15.5px;font-weight:700;cursor:pointer;
+  background:#FFF6E8;color:var(--amber);border:1.5px solid #E8C89A;border-radius:999px;padding:8px 18px;
+  line-height:1.3}
+.ask button:hover{background:var(--amber);border-color:var(--amber);color:#fff}
+.ask button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.ask .cnt{font-family:Tajawal,"Segoe UI",Arial,sans-serif;font-size:13.5px;color:var(--muted);
+  margin-inline-start:10px}
+.way{direction:rtl;text-align:right;font-family:Tajawal,"Segoe UI",Arial,sans-serif;font-size:16.5px;
+  line-height:1.95;background:#FFFBF3;border:1px solid #E8C89A;border-radius:10px;padding:13px 16px;
+  margin-top:10px}
+.way p{margin:0 0 10px}
+.way p:last-child{margin-bottom:0}
+.way b{color:var(--amber)}
+.way ol,.way ul{padding-right:22px;padding-left:0}
+.way ol.circ{padding-right:0}
+.way figure{margin:2px 0}
+.way table{font-size:15px;margin:11px 0}
+.way th,.way td{border-color:#E8C89A;text-align:right;vertical-align:top}
+.way th{background:#FBF1DF;color:#7A5214;font-family:Tajawal,"Segoe UI",Arial,sans-serif;
+  font-size:14.5px}
+.way td.n{font-weight:700;color:#7A5214;white-space:nowrap}
+.end{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:24px;
+  text-align:center;direction:rtl;font-family:Tajawal,"Segoe UI",Arial,sans-serif}
+.end h2{margin:0 0 6px}
+.end p{color:var(--muted);font-size:15.5px;margin:0 0 13px}
+.btn{display:inline-block;text-decoration:none;background:var(--teal);color:#fff;font-weight:700;
+  border-radius:999px;padding:11px 24px}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:22px}
+@media (max-width:460px){ body{font-size:16px} .sheet{padding:0 15px 40px} .cover h1{font-size:23px}
+  h2{font-size:18.5px} table{font-size:14.5px} th,td{padding:6px 7px} .way table{font-size:14px} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .bar i{transition:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in"><span class="ls">LESSON 4-4</span><span class="nm">Study Companion</span></div>
+  <div class="bar"><i id="prog"></i></div>
+</header>
+
+<main class="sheet">
+  <div class="cover">
+    <div class="k">Part A &middot; The Lesson</div>
+    <h1>The Iterative Improvement Process for Websites</h1>
+    <p class="s">Lesson 4-4 &middot; Unit 4 &middot; Web and Media Design</p>
+  </div>
+
+  <div class="howto">نفس كلام الـ <b>Study Companion</b> بالظبط. الجديد هنا إن تحت أي جزء مش واضح فيه زرار
+  <b>مش فاهم؟</b>، تدوس عليه يشرحلك نفس الجزء بطريقة تانية خالص، وتدوس تاني يديك طريقة ثالثة.</div>
+
+  <section class="blk" data-ways="[&quot;&lt;p&gt;&lt;b&gt;ليه الدرس ده موجود أصلا؟&lt;/b&gt;&lt;/p&gt;\n&lt;p&gt;في &lt;span class=\&quot;k\&quot;&gt;4-1&lt;/span&gt; اخترنا الوسيلة، وفي &lt;span class=\&quot;k\&quot;&gt;4-2&lt;/span&gt; صممنا الصفحة حوالين\nالمستخدم، وفي &lt;span class=\&quot;k\&quot;&gt;4-3&lt;/span&gt; اتعلمنا نحكم على الموقع بعد ما اتبنى. والدرس ده هو\n&lt;b&gt;اللي بعد الحكم&lt;/b&gt;: طيب عرفنا إن فيه مشكلة، نعمل إيه؟&lt;/p&gt;\n&lt;p&gt;وجملة الكتاب الأولى هي الدرس كله: &lt;b&gt;الموقع ما بيخلصش أبدا&lt;/b&gt;. النسخة الأولى مهما كان الفريق\nشاطر هي &lt;b&gt;تخمين&lt;/b&gt;، لأن مفيش حد يقدر يعرف الناس هتستخدم الصفحة إزاي قبل ما الناس تستخدمها.&lt;/p&gt;\n&lt;p&gt;وعشان كده التحسين مش شغلانة بتخلص، التحسين &lt;b&gt;لفّة بتتكرر&lt;/b&gt;. والدرس بيديك تلات حاجات: اللفّة\nنفسها، وطريقة تعرف منها &lt;b&gt;تغيّر إيه&lt;/b&gt;، وطريقة &lt;b&gt;تحسم&lt;/b&gt; بيها التغيير بالأرقام.&lt;/p&gt;&quot;, &quot;&lt;p&gt;&lt;b&gt;تعالى نقرا الرسمة اللي فوق، لأنها الدرس كله في صورة.&lt;/b&gt;&lt;/p&gt;\n&lt;p&gt;في السطر اللي فوق: أربع مربعات، &lt;span class=\&quot;k\&quot;&gt;Plan&lt;/span&gt; و&lt;span class=\&quot;k\&quot;&gt;Do&lt;/span&gt; و\n&lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt; و&lt;span class=\&quot;k\&quot;&gt;Act&lt;/span&gt;، وسهم منقّط راجع من آخر واحد لأول واحد.\nالسهم الراجع ده هو اللي بيخلي الأربعة &lt;b&gt;دورة&lt;/b&gt; مش &lt;b&gt;قايمة مهام&lt;/b&gt;.&lt;/p&gt;\n&lt;p&gt;وتحت المربعات صندوقين:&lt;/p&gt;\n&lt;ul&gt;\n  &lt;li&gt;تحت &lt;span class=\&quot;k\&quot;&gt;Plan&lt;/span&gt;: الـ &lt;span class=\&quot;k\&quot;&gt;design thinking&lt;/span&gt;. يعني\n  &lt;b&gt;الفكرة اللي هتغيّرها جاية منين&lt;/b&gt;.&lt;/li&gt;\n  &lt;li&gt;تحت &lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt;: الـ &lt;span class=\&quot;k\&quot;&gt;A/B testing&lt;/span&gt;. يعني\n  &lt;b&gt;إزاي تثبت إن التغيير ده أحسن فعلا&lt;/b&gt;.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;وده أهم حاجة في الدرس، والكتاب ما بيقولهاش: التلاتة &lt;b&gt;مش بدائل لبعض&lt;/b&gt;. واحدة هي اللفة،\nوالاتنين التانيين بيقعدوا جوّاها، كل واحد في خطوة مختلفة.&lt;/p&gt;&quot;, &quot;&lt;p&gt;&lt;b&gt;جرّب تحسّها من حاجة بتستخدمها انت.&lt;/b&gt;&lt;/p&gt;\n&lt;p&gt;افتح تطبيق بتستخدمه كل يوم، طلبات أو إنستاباي أو أي حاجة، وافتكر شكله من شهرين. هتلاقي الفرق\n&lt;b&gt;حاجات صغيرة&lt;/b&gt;: زرار اتنقل، كلمة اتغيرت، خطوة اتشالت من الدفع. محدش هيقولك «غيّروا التطبيق\nكله».&lt;/p&gt;\n&lt;p&gt;الشركات دي عندها فلوس تعمل بيها أي حاجة، وبرضه بتغيّر &lt;b&gt;حاجة صغيرة واحدة في المرة&lt;/b&gt;. ليه؟&lt;/p&gt;\n&lt;p&gt;لأن لو غيّرت عشرين حاجة مع بعض والأرقام اتحسنت، انت &lt;b&gt;مش عارف أنهي واحدة&lt;/b&gt; فيهم اللي عملت\nكده، وممكن تلاتة منهم يكونوا ضرّوا والباقي شالهم. التغيير الصغير المقيس هو الطريقة الوحيدة اللي\nالفريق بيتعلم بيها حاجة.&lt;/p&gt;&quot;]">
+<p class="kick">Unit 4 &middot; Web and Media Design &middot; textbook pages 95 to 101</p>
+<h2>Lesson 4-4: The Iterative Improvement Process for Websites</h2>
+
+<p class="gq">Why is improving a website a repeated loop rather than a one-time job, and how do
+teams decide what to change?</p>
+
+<p>A website is never truly finished. The first version is only a best guess, however careful the
+team was, because nobody can know in advance how real people will use a page. A team learns what
+truly works only after real people use it. That is why good teams do not try to get everything right
+once. They improve in loops: they plan a change, make it, measure the result, and act on what they
+learn. They also design from the user's side, and they settle real choices with data instead of
+arguing about opinions. Small, repeated improvements beat waiting for one perfect launch.</p>
+
+<div class="kf"><b>Key Fact.</b> Websites improve through repeated cycles. <b>PDCA</b> (Plan, Do,
+Check, Act) drives continuous improvement; <b>design thinking</b> finds problems from the user's
+side; <b>A/B testing</b> compares two options with real data.</div>
+<figure>
+<svg viewBox="0 0 540 302" role="img" aria-label="The PDCA loop drawn as four boxes in a row: Plan, set the goal as a number; Do, make the change on the site; Check, measure and see whether it moved; Act, keep it or plan the next one. A dashed arrow runs back from Act to Plan, labelled the loop repeats, it is never finished. Under Plan sits a box for design thinking, five steps from the user side, which is where the change in Plan comes from. Under Check sits a box for A B testing, two versions shown to real users with the data deciding, which is how Check settles one change. A note at the foot says PDCA is the loop, design thinking finds what to change, and A B testing proves which version wins.">
+<defs><marker id="ft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8795B5"/></marker></defs><text x="270" y="20" font-size="16" fill="#0B1437" font-weight="bold" text-anchor="middle" font-family="Cambria,Georgia,serif">Three names, one loop</text><path d="M 471 56 L 471 40 L 69 40 L 69 56" stroke="#8795B5" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#ft)"/><rect x="178" y="30" width="184" height="18" rx="0" fill="#FFFFFF"/><text x="270" y="44" font-size="11" fill="#5E6C8A" text-anchor="middle">the loop repeats, it is never finished</text><rect x="12" y="56" width="114" height="72" rx="10" fill="#EAF1FA" stroke="#1F5FA8" stroke-width="1.8"/><circle cx="32" cy="78" r="12" fill="#1F5FA8"/><text x="32" y="82" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="middle">P</text><text x="50" y="82" font-size="14" fill="#1F5FA8" font-weight="bold" font-family="Cambria,Georgia,serif">Plan</text><text x="24" y="104" font-size="11" fill="#16213E">Set the goal as</text><text x="24" y="119" font-size="11" fill="#16213E">a number.</text><rect x="146" y="56" width="114" height="72" rx="10" fill="#FDF4E3" stroke="#A2620A" stroke-width="1.8"/><circle cx="166" cy="78" r="12" fill="#A2620A"/><text x="166" y="82" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="middle">D</text><text x="184" y="82" font-size="14" fill="#A2620A" font-weight="bold" font-family="Cambria,Georgia,serif">Do</text><text x="158" y="104" font-size="11" fill="#16213E">Make the change</text><text x="158" y="119" font-size="11" fill="#16213E">on the site.</text><rect x="280" y="56" width="114" height="72" rx="10" fill="#EAF6F2" stroke="#0E7C66" stroke-width="1.8"/><circle cx="300" cy="78" r="12" fill="#0E7C66"/><text x="300" y="82" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="middle">C</text><text x="318" y="82" font-size="14" fill="#0E7C66" font-weight="bold" font-family="Cambria,Georgia,serif">Check</text><text x="292" y="104" font-size="11" fill="#16213E">Measure. Did it</text><text x="292" y="119" font-size="11" fill="#16213E">move?</text><rect x="414" y="56" width="114" height="72" rx="10" fill="#F2ECFA" stroke="#6A3FA0" stroke-width="1.8"/><circle cx="434" cy="78" r="12" fill="#6A3FA0"/><text x="434" y="82" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="middle">A</text><text x="452" y="82" font-size="14" fill="#6A3FA0" font-weight="bold" font-family="Cambria,Georgia,serif">Act</text><text x="426" y="104" font-size="11" fill="#16213E">Keep it, or plan</text><text x="426" y="119" font-size="11" fill="#16213E">the next one.</text><path d="M 126 92 L 146 92" stroke="#8795B5" stroke-width="2.2" fill="none" marker-end="url(#ft)"/><path d="M 260 92 L 280 92" stroke="#8795B5" stroke-width="2.2" fill="none" marker-end="url(#ft)"/><path d="M 394 92 L 414 92" stroke="#8795B5" stroke-width="2.2" fill="none" marker-end="url(#ft)"/><path d="M 69 128 L 69 152" stroke="#B6C0D6" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/><path d="M 337 128 L 337 152" stroke="#B6C0D6" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/><rect x="10" y="152" width="250" height="86" rx="10" fill="#F4F7FC" stroke="#1F5FA8" stroke-width="1.5"/><text x="24" y="176" font-size="14.5" fill="#1F5FA8" font-weight="bold" font-family="Cambria,Georgia,serif">Design thinking</text><text x="24" y="197" font-size="11.5" fill="#16213E">Five steps from the user's side:</text><text x="24" y="213" font-size="11.5" fill="#16213E">Empathize, Define, Ideate,</text><text x="24" y="229" font-size="11.5" fill="#16213E">Prototype, Test.</text><rect x="280" y="152" width="250" height="86" rx="10" fill="#F2F9F6" stroke="#0E7C66" stroke-width="1.5"/><text x="294" y="176" font-size="14.5" fill="#0E7C66" font-weight="bold" font-family="Cambria,Georgia,serif">A/B testing</text><text x="294" y="197" font-size="11.5" fill="#16213E">Two versions, real users,</text><text x="294" y="213" font-size="11.5" fill="#16213E">the data decides. One element</text><text x="294" y="229" font-size="11.5" fill="#16213E">at a time, enough data first.</text><rect x="12" y="250" width="516" height="44" rx="8" fill="#EAF6F2" stroke="#0E7C66" stroke-width="1.4"/><text x="28" y="270" font-size="12" fill="#0B5A4A">PDCA is the loop. Design thinking finds what to change.</text><text x="28" y="286" font-size="12" fill="#0B5A4A">A/B testing proves which version wins.</text></svg>
+<figcaption>التلات أسماء مش تلات بدائل. واحدة <b>اللفة</b>، وواحدة بتجيب <b>الفكرة</b>، وواحدة <b>بتحسم</b> التغيير.</figcaption>
+</figure>
+  </section>
+  <section class="blk" data-ways="[&quot;&lt;p&gt;&lt;b&gt;الأربع كلمات بالبلدي، وبترتيبهم.&lt;/b&gt;&lt;/p&gt;\n&lt;table&gt;\n  &lt;tr&gt;&lt;th&gt;الخطوة&lt;/th&gt;&lt;th&gt;تعمل فيها إيه&lt;/th&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td class=\&quot;n\&quot;&gt;&lt;span class=\&quot;k\&quot;&gt;Plan&lt;/span&gt;&lt;/td&gt;\n      &lt;td&gt;تحدد &lt;b&gt;هدف برقم&lt;/b&gt;، وتختار &lt;b&gt;تغيير واحد&lt;/b&gt; هتعمله.&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td class=\&quot;n\&quot;&gt;&lt;span class=\&quot;k\&quot;&gt;Do&lt;/span&gt;&lt;/td&gt;\n      &lt;td&gt;تنفّذ التغيير على الموقع فعلا.&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td class=\&quot;n\&quot;&gt;&lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt;&lt;/td&gt;\n      &lt;td&gt;&lt;b&gt;تقيس&lt;/b&gt; النتيجة وتقارنها بالهدف اللي حطيته.&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td class=\&quot;n\&quot;&gt;&lt;span class=\&quot;k\&quot;&gt;Act&lt;/span&gt;&lt;/td&gt;\n      &lt;td&gt;&lt;b&gt;تقرر&lt;/b&gt; الخطوة الجاية: تكمّل بالتغيير، ولا تجرب حاجة تانية.&lt;/td&gt;&lt;/tr&gt;\n&lt;/table&gt;\n&lt;p&gt;وأهم جملة في الموضوع كله، وهي اللي الامتحان بيسأل عليها: الـ &lt;span class=\&quot;k\&quot;&gt;PDCA&lt;/span&gt;\n&lt;b&gt;ما بتخلصش بعد لفة واحدة&lt;/b&gt;. قيمتها إنها &lt;b&gt;بتتكرر&lt;/b&gt;.&lt;/p&gt;&quot;, &quot;&lt;p&gt;&lt;b&gt;ليه الهدف في &lt;span class=\&quot;k\&quot;&gt;Plan&lt;/span&gt; لازم يكون رقم؟&lt;/b&gt;&lt;/p&gt;\n&lt;p&gt;بصّ على المثال اللي الكتاب اختاره: مش «نخلي الصفحة الرئيسية أحلى»، لأ، &lt;b&gt;«نقلل الـ bounce rate\nعشرة في المية»&lt;/b&gt;. والفرق مش شياكة.&lt;/p&gt;\n&lt;p&gt;لو الهدف «نخلي الصفحة أحلى»، تعالى اسأل نفسك: &lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt; هتقيس إيه؟ مفيش\nإجابة. يعني اللفّة بتتكسر عند &lt;b&gt;أهم خطوة فيها&lt;/b&gt;، وبعدها &lt;span class=\&quot;k\&quot;&gt;Act&lt;/span&gt; بتقرر من غير\nأي دليل.&lt;/p&gt;\n&lt;p&gt;ولو الهدف «نقلل الـ bounce rate عشرة في المية»، الـ &lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt; بقت قراية رقم\nواحد. وعشان كده أي سؤال بيطلب منك تكتب &lt;span class=\&quot;k\&quot;&gt;Plan&lt;/span&gt;، لازم تكتب فيه &lt;b&gt;رقم&lt;/b&gt;.&lt;/p&gt;\n&lt;p&gt;ولاحظ إن &lt;span class=\&quot;k\&quot;&gt;bounce rate&lt;/span&gt; دي من درس &lt;span class=\&quot;k\&quot;&gt;4-3&lt;/span&gt;. الأرقام اللي\nاتعلمتها هناك هي بالظبط اللي &lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt; بتقراها هنا.&lt;/p&gt;&quot;, &quot;&lt;p&gt;&lt;b&gt;الفخ اللي بيتكرر كل سنة: &lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt; ولا &lt;span class=\&quot;k\&quot;&gt;Act&lt;/span&gt;؟&lt;/b&gt;&lt;/p&gt;\n&lt;p&gt;الجملة اللي تحفظها وتخلص: &lt;b&gt;&lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt; بتقيس، و&lt;span class=\&quot;k\&quot;&gt;Act&lt;/span&gt;\nبتقرر&lt;/b&gt;.&lt;/p&gt;\n&lt;table&gt;\n  &lt;tr&gt;&lt;th&gt;الجملة&lt;/th&gt;&lt;th&gt;الخطوة&lt;/th&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td&gt;نقيس الـ bounce rate بعد التغيير ونقارنه بالهدف&lt;/td&gt;\n      &lt;td class=\&quot;n\&quot;&gt;&lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td&gt;الأثر كفاية، يبقى نكمّل بالتغيير ده&lt;/td&gt;&lt;td class=\&quot;n\&quot;&gt;&lt;span class=\&quot;k\&quot;&gt;Act&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td&gt;ما نفعش، يبقى نفكر نغيّر العناوين المرة الجاية&lt;/td&gt;\n      &lt;td class=\&quot;n\&quot;&gt;&lt;span class=\&quot;k\&quot;&gt;Act&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td&gt;نقرا النتيجة ونشوف وصلنا للهدف ولا لأ&lt;/td&gt;\n      &lt;td class=\&quot;n\&quot;&gt;&lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;\n&lt;/table&gt;\n&lt;p&gt;لو في الجملة &lt;b&gt;قياس&lt;/b&gt; يبقى &lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt;. لو فيها &lt;b&gt;قرار بالخطوة\nالجاية&lt;/b&gt; يبقى &lt;span class=\&quot;k\&quot;&gt;Act&lt;/span&gt;. حتى لو النتيجة وحشة، القياس برضه\n&lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt;.&lt;/p&gt;&quot;]">
+<h2>1. The PDCA Cycle</h2>
+
+<p>The <b>PDCA cycle</b> is a method that continuously advances improvement by repeating four steps.
+It is used widely in fields such as business improvement and quality management, not just websites.
+The four letters are the four steps, in order: <b>Plan</b>, <b>Do</b>, <b>Check</b>, <b>Act</b>.</p>
+
+<table>
+  <tr><th style="width:14%">Step</th><th style="width:36%">Description</th>
+      <th>Example in website improvement</th></tr>
+  <tr><td class="k">Plan</td><td>Set goals and create a plan for improvement.</td>
+      <td>Set the goal "reduce bounce rate by 10%" and plan a redesign of the homepage.</td></tr>
+  <tr><td class="k">Do</td><td>Execute according to the plan.</td>
+      <td>Change the design of the homepage.</td></tr>
+  <tr><td class="k">Check</td><td>Measure results and evaluate the level of goal achievement.</td>
+      <td>Measure the bounce rate after the change and evaluate whether the goal, a 10% reduction,
+      was achieved.</td></tr>
+  <tr><td class="k">Act</td><td>Based on the evaluation, consider the next improvement measures.</td>
+      <td>If the effect is sufficient, continue; if not, consider next steps such as revising
+      headings or image placement.</td></tr>
+</table>
+
+<p>The important point of the PDCA cycle is <b>not to aim for completion in one round</b>, but to
+gradually improve through repetition.</p>
+
+  </section>
+  <section class="blk" data-ways="[&quot;&lt;p&gt;&lt;b&gt;إجابة من كلمة واحدة: &lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt;.&lt;/b&gt;&lt;/p&gt;\n&lt;p&gt;بس خلينا نشوف ليه التلاتة التانيين ما ينفعوش:&lt;/p&gt;\n&lt;ul&gt;\n  &lt;li&gt;&lt;span class=\&quot;k\&quot;&gt;Plan&lt;/span&gt; بتقرر &lt;b&gt;تجرب إيه&lt;/b&gt;. لسه مفيش نتيجة أصلا.&lt;/li&gt;\n  &lt;li&gt;&lt;span class=\&quot;k\&quot;&gt;Do&lt;/span&gt; &lt;b&gt;بتنفّذ&lt;/b&gt;. التغيير حصل، بس محدش قاس حاجة.&lt;/li&gt;\n  &lt;li&gt;&lt;span class=\&quot;k\&quot;&gt;Act&lt;/span&gt; &lt;b&gt;بتقرر الخطوة الجاية&lt;/b&gt;، وهي أصلا بتعتمد على اللي\n  &lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt; قالته.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;يعني &lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt; مش واحدة من أربعة، دي الخطوة اللي &lt;b&gt;بتدّي معنى&lt;/b&gt; للتلاتة\nالتانيين. من غيرها اللفّة بتبقى ناس بتغيّر حاجات وبتتمنى إنها تنفع.&lt;/p&gt;&quot;]">
+
+<div class="qbox"><span class="tag">PAUSE &amp; THINK</span>
+<p class="q">Which PDCA step tells you whether your change actually worked?</p>
+<div class="ans">
+<p><b>Check.</b> Plan decides what to try, Do makes the change, and Act decides what to do next, but
+none of those three can tell you whether the change helped. Only Check measures the result and
+compares it against the goal that was set in Plan.</p>
+<p>This is why the goal in Plan has to be written as a <b>number</b>. If Plan says "make the homepage
+nicer", Check has nothing to measure and the loop breaks at the step that matters most.</p>
+</div>
+</div>
+
+  </section>
+  <section class="blk" data-ways="[&quot;&lt;p&gt;&lt;b&gt;الخمس خطوات بالعربي، والترتيب جزء من الإجابة.&lt;/b&gt;&lt;/p&gt;\n&lt;table&gt;\n  &lt;tr&gt;&lt;th&gt;الخطوة&lt;/th&gt;&lt;th&gt;تعمل فيها إيه&lt;/th&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td class=\&quot;n\&quot;&gt;&lt;span class=\&quot;k\&quot;&gt;Empathize&lt;/span&gt;&lt;/td&gt;\n      &lt;td&gt;تحط نفسك مكان المستخدم وتفهم اللي بيصعّب عليه.&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td class=\&quot;n\&quot;&gt;&lt;span class=\&quot;k\&quot;&gt;Define&lt;/span&gt;&lt;/td&gt;\n      &lt;td&gt;تحدد &lt;b&gt;المشكلة الواحدة&lt;/b&gt; اللي هتحلها.&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td class=\&quot;n\&quot;&gt;&lt;span class=\&quot;k\&quot;&gt;Ideate&lt;/span&gt;&lt;/td&gt;\n      &lt;td&gt;تطلّع أفكار كتير للحل، من غير ما تحكم عليها دلوقتي.&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td class=\&quot;n\&quot;&gt;&lt;span class=\&quot;k\&quot;&gt;Prototype&lt;/span&gt;&lt;/td&gt;\n      &lt;td&gt;تعمل &lt;b&gt;نموذج سريع&lt;/b&gt; للفكرة، مش منتج كامل.&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td class=\&quot;n\&quot;&gt;&lt;span class=\&quot;k\&quot;&gt;Test&lt;/span&gt;&lt;/td&gt;\n      &lt;td&gt;ناس حقيقية تجرّب النموذج وتديك رأيها.&lt;/td&gt;&lt;/tr&gt;\n&lt;/table&gt;\n&lt;p&gt;لو السؤال طلب الخمس خطوات وانت كتبتهم مبعثرين، &lt;b&gt;ما تاخدش الدرجة&lt;/b&gt;. احفظ كلمة واحدة لكل\nخطوة: &lt;b&gt;افهم&lt;/b&gt;، &lt;b&gt;حدّد&lt;/b&gt;، &lt;b&gt;طلّع أفكار&lt;/b&gt;، &lt;b&gt;اعمل نموذج&lt;/b&gt;، &lt;b&gt;جرّب&lt;/b&gt;.&lt;/p&gt;&quot;, &quot;&lt;p&gt;&lt;b&gt;الكلمة اللي الدرس كله واقف عليها: &lt;span class=\&quot;k\&quot;&gt;user&lt;/span&gt;.&lt;/b&gt;&lt;/p&gt;\n&lt;p&gt;الكتاب بيعرّف &lt;span class=\&quot;k\&quot;&gt;design thinking&lt;/span&gt; إنها حل المشكلة &lt;b&gt;من ناحية المستخدم&lt;/b&gt;.\nوأكتر إجابة غلط في الامتحان هي «from the &lt;b&gt;developer's&lt;/b&gt; perspective».&lt;/p&gt;\n&lt;p&gt;والفرق ده مش أدب ولا ذوق، الفرق في &lt;b&gt;المشكلة بتيجي منين&lt;/b&gt;:&lt;/p&gt;\n&lt;ul&gt;\n  &lt;li&gt;&lt;b&gt;المبرمج&lt;/b&gt; لما يبص على موقعه بيشوف الحاجات اللي بناها وهو فخور بيها.&lt;/li&gt;\n  &lt;li&gt;&lt;b&gt;المستخدم&lt;/b&gt; بيشوف اللي قدامه بس، وبيقف عند أول حاجة تلخبطه، واللي غالبا المبرمج بقاله\n  شهور مش واخد باله منها.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;وفي الامتحان، الجملة الغلط بتكون &lt;b&gt;كلمة واحدة غلط والباقي صح&lt;/b&gt;. فاقرا الجملة وانت بتدوّر على\n&lt;b&gt;اسم الشخص&lt;/b&gt; اللي فيها قبل أي حاجة تانية.&lt;/p&gt;&quot;, &quot;&lt;p&gt;&lt;b&gt;ليه الترتيب ده بالذات، ومش أي ترتيب؟&lt;/b&gt;&lt;/p&gt;\n&lt;p&gt;حاجتين في الترتيب لازم تعرف سببهم، لأنهم بيتسألوا:&lt;/p&gt;\n&lt;p&gt;&lt;b&gt;1) ليه &lt;span class=\&quot;k\&quot;&gt;Define&lt;/span&gt; قبل &lt;span class=\&quot;k\&quot;&gt;Ideate&lt;/span&gt;؟&lt;/b&gt;&lt;br&gt;\nلأن الأفكار ما ينفعش تتحكم عليها قبل ما المشكلة يبقى ليها اسم. الفريق اللي بيبدأ بالأفكار بيطلّع\nعشرين فكرة شاطرة &lt;b&gt;لمشكلة محدش عنده&lt;/b&gt;، وكمان ما عندوش طريقة يقول أنهي فكرة أحسن، لأن مفيش مشكلة\nمتفق عليها يقيس عليها.&lt;/p&gt;\n&lt;p&gt;&lt;b&gt;2) ليه &lt;span class=\&quot;k\&quot;&gt;Prototype&lt;/span&gt; قبل &lt;span class=\&quot;k\&quot;&gt;Test&lt;/span&gt;؟&lt;/b&gt;&lt;br&gt;\nعشان الوقت والفلوس. النموذج مقصود إنه &lt;b&gt;سريع وخشن&lt;/b&gt;، فلو الاختبار قال إن الفكرة غلط، تكون خسرت\n&lt;b&gt;يومين&lt;/b&gt; مش &lt;b&gt;ربع سنة&lt;/b&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;b&gt;والسهم الراجع:&lt;/b&gt; بعد &lt;span class=\&quot;k\&quot;&gt;Test&lt;/span&gt; ممكن ترجع لـ &lt;span class=\&quot;k\&quot;&gt;Empathize&lt;/span&gt;\nلو فهمت المستخدم غلط، أو لـ &lt;span class=\&quot;k\&quot;&gt;Define&lt;/span&gt; لو حليت المشكلة الغلط. الكتاب بيقولها\nبالنص: الشغل &lt;b&gt;رايح وجاي، مش خط واحد لقدام&lt;/b&gt;، وده سؤال مقالي جاهز في كتيب الوزارة.&lt;/p&gt;&quot;]">
+<h2>2. Design Thinking</h2>
+
+<p><b>Design thinking</b> is a way of thinking that leads to discovering problems and generating
+solutions <b>from the perspective of the user</b>. It proceeds through five steps.</p>
+
+<table>
+  <tr><th style="width:22%">Step</th><th>Description</th></tr>
+  <tr><td class="k">1. Empathize</td>
+      <td>Put yourself in the user's position and understand their challenges and needs.</td></tr>
+  <tr><td class="k">2. Define</td>
+      <td>Based on the information gleaned from empathy, clarify the problem to be solved.</td></tr>
+  <tr><td class="k">3. Ideate</td><td>Generate many ideas to solve the problem.</td></tr>
+  <tr><td class="k">4. Prototype</td><td>Quickly create a prototype based on the ideas.</td></tr>
+  <tr><td class="k">5. Test</td>
+      <td>Have users try the prototype and obtain feedback from them.</td></tr>
+</table>
+
+<p>Based on test results, one may go back to the <b>empathize</b> or the <b>define</b> stage.
+Improvement proceeds back and forth, <b>not one-way</b>.</p>
+<figure>
+<svg viewBox="0 0 540 200" role="img" aria-label="The five steps of design thinking in a row: Empathize, sit with the user; Define, name the one problem; Ideate, many ideas fast; Prototype, a quick rough version; Test, users try it and give feedback. A dashed arrow runs back from Test all the way to Empathize, with a note that Test sends you back to Empathize if you misread the user and to Define if you solved the wrong problem.">
+<defs><marker id="dt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8795B5"/></marker></defs><text x="270" y="20" font-size="16" fill="#0B1437" font-weight="bold" text-anchor="middle" font-family="Cambria,Georgia,serif">Five steps, and the way back</text><rect x="5" y="54" width="94" height="76" rx="9" fill="#F4F7FC" stroke="#1F5FA8" stroke-width="1.5"/><circle cx="21" cy="74" r="10" fill="#1F5FA8"/><text x="21" y="78" font-size="11.5" fill="#FFFFFF" font-weight="bold" text-anchor="middle">1</text><text x="35" y="78" font-size="11.5" fill="#1F5FA8" font-weight="bold" font-family="Cambria,Georgia,serif">Empathize</text><text x="15" y="100" font-size="10" fill="#16213E">Sit with the</text><text x="15" y="114" font-size="10" fill="#16213E">user.</text><rect x="114" y="54" width="94" height="76" rx="9" fill="#F4F7FC" stroke="#1F5FA8" stroke-width="1.5"/><circle cx="130" cy="74" r="10" fill="#1F5FA8"/><text x="130" y="78" font-size="11.5" fill="#FFFFFF" font-weight="bold" text-anchor="middle">2</text><text x="144" y="78" font-size="11.5" fill="#1F5FA8" font-weight="bold" font-family="Cambria,Georgia,serif">Define</text><text x="124" y="100" font-size="10" fill="#16213E">Name the one</text><text x="124" y="114" font-size="10" fill="#16213E">problem.</text><rect x="223" y="54" width="94" height="76" rx="9" fill="#F4F7FC" stroke="#1F5FA8" stroke-width="1.5"/><circle cx="239" cy="74" r="10" fill="#1F5FA8"/><text x="239" y="78" font-size="11.5" fill="#FFFFFF" font-weight="bold" text-anchor="middle">3</text><text x="253" y="78" font-size="11.5" fill="#1F5FA8" font-weight="bold" font-family="Cambria,Georgia,serif">Ideate</text><text x="233" y="100" font-size="10" fill="#16213E">Many ideas,</text><text x="233" y="114" font-size="10" fill="#16213E">fast.</text><rect x="332" y="54" width="94" height="76" rx="9" fill="#F4F7FC" stroke="#1F5FA8" stroke-width="1.5"/><circle cx="348" cy="74" r="10" fill="#1F5FA8"/><text x="348" y="78" font-size="11.5" fill="#FFFFFF" font-weight="bold" text-anchor="middle">4</text><text x="362" y="78" font-size="11.5" fill="#1F5FA8" font-weight="bold" font-family="Cambria,Georgia,serif">Prototype</text><text x="342" y="100" font-size="10" fill="#16213E">A quick, rough</text><text x="342" y="114" font-size="10" fill="#16213E">version.</text><rect x="441" y="54" width="94" height="76" rx="9" fill="#F4F7FC" stroke="#1F5FA8" stroke-width="1.5"/><circle cx="457" cy="74" r="10" fill="#1F5FA8"/><text x="457" y="78" font-size="11.5" fill="#FFFFFF" font-weight="bold" text-anchor="middle">5</text><text x="471" y="78" font-size="11.5" fill="#1F5FA8" font-weight="bold" font-family="Cambria,Georgia,serif">Test</text><text x="451" y="100" font-size="10" fill="#16213E">Users try it.</text><text x="451" y="114" font-size="10" fill="#16213E">Feedback.</text><polygon points="101,86 112,92 101,98" fill="#8795B5"/><polygon points="210,86 221,92 210,98" fill="#8795B5"/><polygon points="319,86 330,92 319,98" fill="#8795B5"/><polygon points="428,86 439,92 428,98" fill="#8795B5"/><path d="M 488 130 L 488 162 L 52 162 L 52 130" stroke="#8795B5" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#dt)"/><text x="270" y="186" font-size="11" fill="#5E6C8A" text-anchor="middle">Test sends you back: to Empathize if you misread the user, to Define if you solved the wrong problem.</text></svg>
+<figcaption>الـ <b>design thinking</b> لفة كمان، مش قايمة. والسهم الراجع هو الحتة اللي الطلبة بينسوها، وهي اللي الكتاب بيقول إنها المهمة.</figcaption>
+</figure>
+  </section>
+  <section class="blk" data-ways="[&quot;&lt;p&gt;&lt;b&gt;الفكرة في صورة.&lt;/b&gt;&lt;/p&gt;\n&lt;p&gt;نسختين من &lt;b&gt;نفس الصفحة&lt;/b&gt;: A وB. الزوار بيتقسموا بينهم &lt;b&gt;عشوائي&lt;/b&gt;، نص هنا ونص هناك، وبعد\nمدة كافية بتبص على &lt;b&gt;رقم واحد متفق عليه من الأول&lt;/b&gt; وتشوف مين كسب.&lt;/p&gt;\n&lt;p&gt;وخد بالك من كلمة &lt;b&gt;عشوائي&lt;/b&gt;: لو نسخة راحت للزباين القدامى ونسخة للناس الجديدة، المقارنة\nما تنفعش، لأن المجموعتين مش زي بعض من الأساس.&lt;/p&gt;\n&lt;p&gt;والحلو في الطريقة دي إنها بتنهي الخناقات. في الاجتماع واحد بيقول الزرار الأحمر أحسن والتاني بيقول\nالأزرق. مين فيهم صح؟ &lt;b&gt;محدش&lt;/b&gt;. اعمل النسختين وسيب الأرقام تحكم.&lt;/p&gt;&quot;, &quot;&lt;p&gt;&lt;b&gt;القاعدتين مع بعض، ومحدش منهم لوحده يكفي.&lt;/b&gt;&lt;/p&gt;\n&lt;table&gt;\n  &lt;tr&gt;&lt;th&gt;القاعدة&lt;/th&gt;&lt;th&gt;بتحميك من إيه&lt;/th&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td class=\&quot;n\&quot;&gt;غيّر &lt;b&gt;عنصر واحد&lt;/b&gt;&lt;/td&gt;\n      &lt;td&gt;إنك تكسب وما تعرفش &lt;b&gt;ليه&lt;/b&gt;. لو غيّرت اللون والعنوان وطول الفورم مع بعض وكسبت B، انت\n      عرفت إن الحزمة أحسن، مش أنهي حاجة فيها.&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td class=\&quot;n\&quot;&gt;استنى &lt;b&gt;بيانات كافية&lt;/b&gt;&lt;/td&gt;\n      &lt;td&gt;إنك تكسب وما يكونش فيه فوز أصلا. فرق صغير على 25 زائر ممكن يكون &lt;b&gt;صدفة&lt;/b&gt;، زي ما أربع\n      صور في ست رميات عملة مش معناها حاجة.&lt;/td&gt;&lt;/tr&gt;\n&lt;/table&gt;\n&lt;p&gt;يعني: &lt;b&gt;عنصر واحد&lt;/b&gt; عشان تعرف &lt;b&gt;مين&lt;/b&gt; عمل النتيجة، و&lt;b&gt;بيانات كافية&lt;/b&gt; عشان تعرف إن فيه\nنتيجة من الأساس.&lt;/p&gt;\n&lt;p&gt;وأغلب الطلبة بيحفظوا القاعدة الأولى وبينسوا التانية، والكتاب حاططها &lt;b&gt;نقطة مستقلة&lt;/b&gt; عشان\nكده.&lt;/p&gt;&quot;, &quot;&lt;p&gt;&lt;b&gt;وافتكر حاجة من درس &lt;span class=\&quot;k\&quot;&gt;4-3&lt;/span&gt;.&lt;/b&gt;&lt;/p&gt;\n&lt;p&gt;الـ &lt;span class=\&quot;k\&quot;&gt;A/B testing&lt;/span&gt; نوعه &lt;b&gt;&lt;span class=\&quot;k\&quot;&gt;quantitative&lt;/span&gt;&lt;/b&gt;، مش\n&lt;span class=\&quot;k\&quot;&gt;qualitative&lt;/span&gt;.&lt;/p&gt;\n&lt;p&gt;ناس كتير بتغلط هنا لأن الاسم فيه «testing» وفيه &lt;b&gt;ناس حقيقية&lt;/b&gt; بتجرّب. بس السؤال اللي بيحسم:\n&lt;b&gt;النسخة اللي هتكسب هتتحدد إزاي؟ برقم ولا بجملة؟&lt;/b&gt;&lt;/p&gt;\n&lt;p&gt;برقم. يبقى &lt;span class=\&quot;k\&quot;&gt;quantitative&lt;/span&gt;. وأي طريقة بيحكم فيها رقم في الآخر هي\n&lt;span class=\&quot;k\&quot;&gt;quantitative&lt;/span&gt;، مهما كان فيه بني آدمين في النص.&lt;/p&gt;&quot;]">
+<h2>3. A/B Testing</h2>
+
+<p><b>A/B testing</b> is a method in which two patterns, <b>option A</b> and <b>option B</b>, are
+prepared, each is shown to actual users, and the data is examined to determine which is more
+effective. For example, compare option A with a red purchase button and option B with a blue
+purchase button, to see which one gets clicked more.</p>
+
+<p>There are two key points, and both of them are about being able to trust the result:</p>
+<ol class="circ">
+  <li><b>Change only one element at a time.</b> If multiple elements are changed, it is unclear
+  which change produced the effect.</li>
+  <li><b>Make decisions only after collecting a sufficient amount of data.</b></li>
+</ol>
+
+<div class="qbox"><span class="tag">PAUSE &amp; THINK</span>
+<p class="q">In A/B testing, why change only one element at a time?</p>
+<div class="ans">
+<p>Because the test can only tell you <b>which version won</b>, never <b>why</b> it won. If version
+B has a different button colour, a different heading and a shorter form, and B wins, you have
+learned that this bundle of three changes beats the old page. You have not learned which of the
+three did the work, and the one that helped may be carried along by two that hurt.</p>
+</div>
+</div>
+
+  </section>
+  <section class="blk" data-ways="[&quot;&lt;p&gt;&lt;b&gt;عشر كلمات، بس في الحقيقة تلات مجموعات.&lt;/b&gt;&lt;/p&gt;\n&lt;p&gt;&lt;b&gt;المجموعة الأولى، اللفّة:&lt;/b&gt; &lt;span class=\&quot;k\&quot;&gt;PDCA cycle&lt;/span&gt; و&lt;span class=\&quot;k\&quot;&gt;Plan&lt;/span&gt;\nو&lt;span class=\&quot;k\&quot;&gt;Do&lt;/span&gt; و&lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt; و&lt;span class=\&quot;k\&quot;&gt;Act&lt;/span&gt; و\n&lt;span class=\&quot;k\&quot;&gt;continuous improvement&lt;/span&gt; و&lt;span class=\&quot;k\&quot;&gt;iterate&lt;/span&gt;. كلهم عن نفس الحاجة:\n&lt;b&gt;التكرار&lt;/b&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;b&gt;المجموعة التانية، الفكرة:&lt;/b&gt; &lt;span class=\&quot;k\&quot;&gt;design thinking&lt;/span&gt; و\n&lt;span class=\&quot;k\&quot;&gt;prototype&lt;/span&gt;. دول عن &lt;b&gt;المستخدم&lt;/b&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;b&gt;المجموعة التالتة، الحسم:&lt;/b&gt; &lt;span class=\&quot;k\&quot;&gt;A/B testing&lt;/span&gt;. دي عن &lt;b&gt;الأرقام&lt;/b&gt;.&lt;/p&gt;\n&lt;p&gt;ولو حفظتهم كده، أي سؤال بيوصف حاجة هتعرف تحطها في مجموعتها الأول، وبعدين تختار الكلمة.&lt;/p&gt;&quot;]">
+<h2>Key Terms</h2>
+
+<table class="terms">
+  <tr><td class="k">PDCA cycle</td>
+      <td>Plan, Do, Check, Act, repeated. A method that continuously advances improvement by
+      repeating the four steps.</td></tr>
+  <tr><td class="k">continuous improvement</td>
+      <td>Getting better a little at a time, rather than in one large finished effort.</td></tr>
+  <tr><td class="k">Plan</td><td>Set goals and create a plan for improvement.</td></tr>
+  <tr><td class="k">Do</td><td>Execute according to the plan.</td></tr>
+  <tr><td class="k">Check</td>
+      <td>Measure results and evaluate the level of goal achievement. The step that tells you
+      whether the change worked.</td></tr>
+  <tr><td class="k">Act</td><td>Based on the evaluation, consider the next improvement measures.</td></tr>
+  <tr><td class="k">design thinking</td>
+      <td>A way of thinking that leads to discovering problems and generating solutions from the
+      perspective of the user, in five steps.</td></tr>
+  <tr><td class="k">prototype</td><td>A quick, testable draft.</td></tr>
+  <tr><td class="k">A/B testing</td>
+      <td>Comparing two options with real data: two patterns are shown to actual users and the data
+      decides which is more effective.</td></tr>
+  <tr><td class="k">iterate</td><td>Repeat the loop to improve.</td></tr>
+</table>
+
+  </section>
+  <section class="blk" data-ways="[&quot;&lt;p&gt;&lt;b&gt;التلات غلطات اللي بيتسأل عليهم، احفظهم.&lt;/b&gt;&lt;/p&gt;\n&lt;table&gt;\n  &lt;tr&gt;&lt;th&gt;الجملة الغلط&lt;/th&gt;&lt;th&gt;الصح&lt;/th&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td&gt;&lt;span class=\&quot;k\&quot;&gt;Design thinking&lt;/span&gt; من ناحية الـ &lt;span class=\&quot;k\&quot;&gt;developer&lt;/span&gt;&lt;/td&gt;\n      &lt;td&gt;لأ، من ناحية الـ &lt;span class=\&quot;k\&quot;&gt;user&lt;/span&gt;.&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td&gt;&lt;span class=\&quot;k\&quot;&gt;PDCA&lt;/span&gt; بتخلص بعد مرة واحدة&lt;/td&gt;\n      &lt;td&gt;لأ، قيمتها في &lt;b&gt;التكرار&lt;/b&gt;.&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td&gt;في &lt;span class=\&quot;k\&quot;&gt;A/B testing&lt;/span&gt; غيّر أكتر من عنصر&lt;/td&gt;\n      &lt;td&gt;لأ، &lt;b&gt;عنصر واحد&lt;/b&gt; بس في المرة.&lt;/td&gt;&lt;/tr&gt;\n&lt;/table&gt;\n&lt;p&gt;ولاحظ حاجة في السؤال: &lt;b&gt;A&lt;/b&gt; و&lt;b&gt;D&lt;/b&gt; الاتنين عن نفس الدورة، وواحد بس فيهم صح. أي جملة عن\n&lt;span class=\&quot;k\&quot;&gt;PDCA&lt;/span&gt; فيها كلمة &lt;b&gt;complete&lt;/b&gt; أو &lt;b&gt;finished&lt;/b&gt; أو &lt;b&gt;once&lt;/b&gt; تقريبا\nدايما هي الجملة الغلط.&lt;/p&gt;&quot;, &quot;&lt;p&gt;&lt;b&gt;وفي الجزء التاني، ما تعتمدش على الترتيب.&lt;/b&gt;&lt;/p&gt;\n&lt;p&gt;هنا الخمس أوصاف جايين بالترتيب الصح، فالإجابات طلعت A ثم B ثم C ثم D ثم E. في الامتحان\n&lt;b&gt;بيلخبطوهم&lt;/b&gt;.&lt;/p&gt;\n&lt;p&gt;الطريقة المضمونة: احفظ &lt;b&gt;كلمة واحدة&lt;/b&gt; لكل خطوة، وبعدين دوّر على الكلمة دي في الوصف:&lt;/p&gt;\n&lt;ul&gt;\n  &lt;li&gt;&lt;b&gt;افهم&lt;/b&gt; ← &lt;span class=\&quot;k\&quot;&gt;Empathize&lt;/span&gt;&lt;/li&gt;\n  &lt;li&gt;&lt;b&gt;حدّد&lt;/b&gt; ← &lt;span class=\&quot;k\&quot;&gt;Define&lt;/span&gt;&lt;/li&gt;\n  &lt;li&gt;&lt;b&gt;طلّع أفكار&lt;/b&gt; ← &lt;span class=\&quot;k\&quot;&gt;Ideate&lt;/span&gt;&lt;/li&gt;\n  &lt;li&gt;&lt;b&gt;اعمل نموذج&lt;/b&gt; ← &lt;span class=\&quot;k\&quot;&gt;Prototype&lt;/span&gt;&lt;/li&gt;\n  &lt;li&gt;&lt;b&gt;جرّب&lt;/b&gt; ← &lt;span class=\&quot;k\&quot;&gt;Test&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;كده ترتيب الاختيارات في الورقة ما بقاش فارق معاك.&lt;/p&gt;&quot;]">
+<h2>Worked Example</h2>
+
+<div class="qbox"><span class="tag">FROM THE TEXTBOOK</span>
+<p class="q">(1) Mark each statement with &#9675; if true or &times; if false.</p>
+<table>
+  <tr><td class="k" style="width:8%">A</td>
+      <td>The PDCA cycle is a method that repeats the four steps Plan, Do, Check, Act.</td></tr>
+  <tr><td class="k">B</td>
+      <td>Design thinking is a way of thinking that solves problems from the developer's
+      perspective.</td></tr>
+  <tr><td class="k">C</td>
+      <td>In A/B testing, it is important to change only one element at a time.</td></tr>
+  <tr><td class="k">D</td>
+      <td>The PDCA cycle is a method that is complete after one execution.</td></tr>
+</table>
+<div class="ans">
+<p><b>A: &#9675; true.</b> Correct definition of the PDCA cycle: four steps, in that order,
+<b>repeated</b>.</p>
+<p><b>B: &times; false.</b> Design thinking is a way of thinking from the <b>user's</b> perspective.
+One word is wrong and the rest of the sentence is right, which is exactly how this trap is
+written.</p>
+<p><b>C: &#9675; true.</b> Otherwise it is unclear which change produced the effect.</p>
+<p><b>D: &times; false.</b> The cycle is meaningful when <b>repeated</b>. Its important point is not
+completion in one round.</p>
+</div>
+</div>
+
+<div class="qbox"><span class="tag">FROM THE TEXTBOOK</span>
+<p class="q">(2) For each of a to e, indicate which of the five steps of design thinking it
+corresponds to. A Empathize &middot; B Define &middot; C Ideate &middot; D Prototype &middot;
+E Test</p>
+<table>
+  <tr><td class="k" style="width:8%">a</td><td>Understand the user's challenges and needs.</td></tr>
+  <tr><td class="k">b</td><td>Clarify the problem to be solved.</td></tr>
+  <tr><td class="k">c</td><td>Generate many ideas.</td></tr>
+  <tr><td class="k">d</td><td>Quickly create a prototype.</td></tr>
+  <tr><td class="k">e</td><td>Have users try the prototype.</td></tr>
+</table>
+<div class="ans">
+<p><b>a: A</b> Empathize &middot; <b>b: B</b> Define &middot; <b>c: C</b> Ideate &middot;
+<b>d: D</b> Prototype &middot; <b>e: E</b> Test.</p>
+<p>In this question the five descriptions are already in the right order, so the answers run A to E.
+Do not rely on that in the exam: the same five descriptions are usually shuffled.</p>
+</div>
+</div>
+
+  </section>
+  <section class="blk" data-ways="[&quot;&lt;p&gt;&lt;b&gt;الدرجات مش في اللي انت فاكره.&lt;/b&gt;&lt;/p&gt;\n&lt;p&gt;السؤال &lt;b&gt;مش&lt;/b&gt; «يعني إيه &lt;span class=\&quot;k\&quot;&gt;PDCA&lt;/span&gt;». السؤال &lt;b&gt;ليه بنكررها&lt;/b&gt; بدل ما نعمل\nموقع كامل من أول مرة. واللي يكتب الأربع كلمات وشرحها وبس بياخد حوالي &lt;b&gt;درجتين من ستة&lt;/b&gt;.&lt;/p&gt;\n&lt;p&gt;وسطر الـ &lt;b&gt;Refer to&lt;/b&gt; هو الكتاب بيقولك الباقي فين: &lt;b&gt;measuring results and acting on\nthem&lt;/b&gt;. يعني جملة عن &lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt; (القياس قدام هدف رقم)، وجملة عن\n&lt;span class=\&quot;k\&quot;&gt;Act&lt;/span&gt; (القرار بناء على القياس).&lt;/p&gt;\n&lt;p&gt;والجملة رقم &lt;b&gt;6&lt;/b&gt; هي اللي بتجاوب السؤال المكتوب فعلا، ومن غيرها نادرا الورقة تعدي الخمسة.&lt;/p&gt;&quot;, &quot;&lt;p&gt;&lt;b&gt;طريقة تكتبها في الامتحان وانت مرتاح.&lt;/b&gt;&lt;/p&gt;\n&lt;ol class=\&quot;circ\&quot;&gt;\n  &lt;li&gt;ابدأ بجملة &lt;b&gt;ليه&lt;/b&gt;: النسخة الأولى تخمين، ومحدش يعرف الناس هتستخدم الصفحة إزاي قبل ما\n  يستخدموها.&lt;/li&gt;\n  &lt;li&gt;بعدين امشي على الأربع خطوات، &lt;b&gt;جملة لكل واحدة&lt;/b&gt;، وكل جملة فيها &lt;b&gt;مثال&lt;/b&gt; مش بس الاسم.&lt;/li&gt;\n  &lt;li&gt;واقفل بجملة &lt;b&gt;التكرار&lt;/b&gt;: اللفّة الصغيرة مقيسة وسهل تتصلح، والإطلاق الكبير بيغيّر حاجات\n  كتير مع بعض ويسيب الفريق مش عارف أنهي واحدة نفعت.&lt;/li&gt;\n&lt;/ol&gt;\n&lt;p&gt;ست جمل مرقّمة. ارسم الأرقام في الورقة فعلا، لأن المصحح بيدوّر على ست نقط، ولما يلاقيهم مرقّمين\nما بيدوّرش.&lt;/p&gt;&quot;]">
+<h2>Exam-Style Question</h2>
+
+<div class="qbox"><span class="tag">FROM THE TEXTBOOK &middot; 6 MARKS</span>
+<p class="q">Explain why a website team improves in repeated PDCA cycles instead of trying to build
+a perfect site in one go. <b>[6]</b></p>
+<p class="note">Refer to: measuring results and acting on them.</p>
+<div class="ans">
+<p><b>The model answer, one mark per sentence.</b></p>
+<ol>
+  <li>A first version of a website is only a best guess, because a team cannot know how real people
+  will use a page until real people use it.</li>
+  <li>In the PDCA cycle the team first <b>Plans</b>: it sets a goal, such as reducing the bounce
+  rate by 10 per cent, and plans one change, so there is something definite to measure against.</li>
+  <li>It then <b>Does</b> the change, carrying out the plan on the real site.</li>
+  <li>It then <b>Checks</b>, measuring the result and evaluating whether the goal was achieved,
+  which is the only step that can show whether the change actually worked.</li>
+  <li>It then <b>Acts</b> on that evaluation: it continues if the effect is sufficient, and
+  considers the next measure if it is not.</li>
+  <li>The point of the cycle is not completion in one round but gradual improvement through
+  repetition, so each loop is small, measured and cheap to correct, whereas one large launch
+  delivers many changes at once and leaves the team unable to tell which of them helped.</li>
+</ol>
+</div>
+</div>
+
+  </section>
+  <section class="blk" data-ways="[&quot;&lt;p&gt;&lt;b&gt;التلات فخاخ في الدرس ده، في مكان واحد.&lt;/b&gt;&lt;/p&gt;\n&lt;table&gt;\n  &lt;tr&gt;&lt;th&gt;الفخ&lt;/th&gt;&lt;th&gt;إزاي تعدّيه&lt;/th&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td class=\&quot;n\&quot;&gt;&lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt; و&lt;span class=\&quot;k\&quot;&gt;Act&lt;/span&gt;&lt;/td&gt;\n      &lt;td&gt;Check &lt;b&gt;بتقيس&lt;/b&gt;، Act &lt;b&gt;بتقرر&lt;/b&gt;. دوّر على كلمة قياس في الجملة.&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td class=\&quot;n\&quot;&gt;كلمة &lt;b&gt;NOT&lt;/b&gt;&lt;/td&gt;\n      &lt;td&gt;تلاتة من الأربعة &lt;b&gt;صح&lt;/b&gt;، فاللي بيقرا بسرعة بيلاقي جملة صح ويحوّط عليها. حوّط على كلمة\n      NOT في الورقة الأول.&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td class=\&quot;n\&quot;&gt;ترتيب الخمس خطوات&lt;/td&gt;\n      &lt;td&gt;الترتيب &lt;b&gt;جزء من الإجابة&lt;/b&gt;. خمس أسماء صح بترتيب غلط = صفر.&lt;/td&gt;&lt;/tr&gt;\n&lt;/table&gt;\n&lt;p&gt;وفي سؤال الـ &lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt;، لاحظ إن الأربع اختيارات هم الأربع خطوات بالترتيب:\nأ = Plan، ب = Do، ج = Check، د = Act. يعني السؤال ده لوحده بيمتحنك في الدورة كلها.&lt;/p&gt;&quot;]">
+<h2>Try, and the three traps</h2>
+
+<div class="qbox"><span class="tag">FROM THE TEXTBOOK</span>
+<p class="q">2 (1) Which option corresponds to "Check" in the PDCA cycle?</p>
+<p>A Set the goal of reducing the bounce rate by 10%. &nbsp; B Change the design of the homepage.
+&nbsp; C Measure the bounce rate after the change. &nbsp; D Consider another improvement
+measure.</p>
+<div class="ans">
+<p><b>C.</b> Check is the step that <b>measures results</b>, and C is the only option in which
+anything is measured. A is Plan, B is Do, and D is Act, so the four options are the four steps in
+order.</p>
+</div>
+</div>
+
+<div class="qbox"><span class="tag">FROM THE TEXTBOOK</span>
+<p class="q">2 (2) Which option is NOT an appropriate way of conducting A/B testing?</p>
+<p>A Prepare two patterns and compare them. &nbsp; B Change multiple elements at the same time.
+&nbsp; C Make decisions only after collecting a sufficient amount of data. &nbsp; D Show each
+pattern to actual users.</p>
+<div class="ans">
+<p><b>B.</b> Changing several elements at once is the one thing A/B testing must not do. A, C and D
+are all part of the method. Read the word <b>NOT</b> twice: three of these four options are correct
+statements, so a student reading quickly finds a true sentence and loses the mark.</p>
+</div>
+</div>
+
+<div class="qbox"><span class="tag">FROM THE TEXTBOOK</span>
+<p class="q">1. Name the term, and name the five steps in order.</p>
+<div class="ans">
+<p><b>1)</b> The <b>PDCA cycle</b>. <b>2)</b> <b>Design thinking</b>, from the words "from the
+perspective of the user". <b>3)</b> <b>A/B testing</b>, from the words "two patterns" and "compared
+with data". <b>4)</b> <b>Empathize, Define, Ideate, Prototype, Test</b>, and the order is part of
+the answer.</p>
+</div>
+</div>
+
+  </section>
+  <section class="blk" data-ways="[&quot;&lt;p&gt;&lt;b&gt;النقطة اللي بيضيع فيها السؤال ده كله: ابدأ بالقياس، مش بالتغيير.&lt;/b&gt;&lt;/p&gt;\n&lt;p&gt;الكتاب نفسه كاتب في الخطوة الأولى &lt;b&gt;Check first&lt;/b&gt;. يعني قبل ما تغيّر أي حاجة، لازم يكون\nعندك &lt;b&gt;رقم البداية&lt;/b&gt;.&lt;/p&gt;\n&lt;p&gt;ليه؟ لأن من غيره، لما تغيّر وتقيس بعدين، هتقارن الرقم الجديد بـ&lt;b&gt;إيه&lt;/b&gt;؟ مفيش. فالإجابة اللي\nبتبدأ بـ«هغيّر مكان الزرار» من غير رقم قبله، إجابة ناقصة حتى لو التغيير نفسه سليم.&lt;/p&gt;\n&lt;p&gt;والرقم لازم يكون حاجة &lt;b&gt;تقدر تقيسها انت فعلا&lt;/b&gt;: «كام واحد من عشرة لقوا الزرار في خمس ثواني»\nرقم كويس، «الصفحة بقت أسهل» مش رقم.&lt;/p&gt;&quot;, &quot;&lt;p&gt;&lt;b&gt;وليه &lt;span class=\&quot;k\&quot;&gt;conversion rate&lt;/span&gt; مش عدد الكليكات؟&lt;/b&gt;&lt;/p&gt;\n&lt;p&gt;دي الحتة اللي الدرس ده بياخدها من &lt;span class=\&quot;k\&quot;&gt;4-3&lt;/span&gt;.&lt;/p&gt;\n&lt;ul&gt;\n  &lt;li&gt;&lt;b&gt;عدد الكليكات&lt;/b&gt; رقم مطلق. ممكن يزيد عشان ناس أكتر دخلت الموقع الشهر ده، من غير ما يكون\n  الزرار اتحسن حاجة.&lt;/li&gt;\n  &lt;li&gt;&lt;b&gt;&lt;span class=\&quot;k\&quot;&gt;Conversion rate&lt;/span&gt;&lt;/b&gt; &lt;b&gt;نسبة&lt;/b&gt;. بتقولك من كل مية زيارة، كام واحدة\n  خلصت الحاجة اللي الموقع متعمل عشانها.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;وعشان كده النسبة هي اللي بتحكم في المقارنة: لو عدد الزوار نفسه اتغيّر بين النسختين، النسبة برضه\nبتفضل عادلة، والعدد لأ.&lt;/p&gt;&quot;]">
+<h2>Think as an Engineer, and In a New Context</h2>
+
+<div class="qbox"><span class="tag">FROM THE TEXTBOOK</span>
+<p class="q">Your school club runs a web page for its yearly event, but few students sign up through
+it. Lead one round of improvement using the PDCA cycle: collect data first, plan one change with the
+goal stated as a number, then do, check, act, and settle one element with an A/B test.</p>
+<div class="ans">
+<p><b>Example of a strong answer. The numbers are illustrative sample data.</b></p>
+<p><b>1. Collect data (Check first).</b> Ten classmates were asked, one at a time, to open the page
+on a phone and sign up. Starting point: <b>3 of 10</b> found the sign up link within five seconds,
+and two never found it.</p>
+<p><b>2. Plan one change.</b> The obstacle: the link is ordinary text at the bottom of a long page,
+so a student on a small screen scrolls past three screens of photographs first. The one change: a
+<b>full width button directly under the event date</b>. The goal, as a number: <b>8 of 10 within
+five seconds</b>.</p>
+<p><b>3. Do, Check, Act.</b> The button is added and the old text link removed. The same test with
+ten different classmates gives <b>9 of 10</b>, so the goal was met, the change is kept, and the next
+loop takes the next obstacle: the form asks for seven fields.</p>
+<p><b>The A/B test.</b> One element only: the wording, "Sign up" against "Book your place". Same
+position, same colour, same two weeks. If one wins, the wording is the only thing that can have
+caused it.</p>
+</div>
+</div>
+
+<div class="qbox"><span class="tag">FROM THE TEXTBOOK</span>
+<p class="q">An online shop finds that its "buy" button is rarely clicked. Use one A/B test and one
+PDCA loop, and say which number would tell you it worked.</p>
+<div class="ans">
+<p><b>Plan:</b> the conversion rate is 2 per cent; the goal this round is 3 per cent; the one change
+is the colour of the buy button, which is currently pale grey among other grey elements.
+<b>Do:</b> version A keeps grey, version B is orange, nothing else differs, and the visitors are
+split between them for two weeks. <b>Check:</b> B converts at 3.1 per cent against A at 2.0 per
+cent. <b>Act:</b> B is kept for everyone, and the next loop takes the checkout steps.</p>
+<p>The number that tells you it worked is the <b>conversion rate</b>, not the number of clicks:
+clicks could rise simply because more people visited, while the conversion rate is a proportion and
+still answers the question when the traffic changes.</p>
+</div>
+</div>
+
+  </section>
+  <section class="blk" data-ways="[&quot;&lt;p&gt;&lt;b&gt;الدرس كله في جدول واحد.&lt;/b&gt;&lt;/p&gt;\n&lt;table&gt;\n  &lt;tr&gt;&lt;th&gt;الاسم&lt;/th&gt;&lt;th&gt;شغلته&lt;/th&gt;&lt;th&gt;مكانه&lt;/th&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td class=\&quot;n\&quot;&gt;&lt;span class=\&quot;k\&quot;&gt;PDCA cycle&lt;/span&gt;&lt;/td&gt;\n      &lt;td&gt;اللفّة اللي الشغل كله بيتم جوّاها، وبتتكرر&lt;/td&gt;&lt;td&gt;هي الدورة نفسها&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td class=\&quot;n\&quot;&gt;&lt;span class=\&quot;k\&quot;&gt;Design thinking&lt;/span&gt;&lt;/td&gt;\n      &lt;td&gt;منين تيجي فكرة التغيير، من ناحية المستخدم&lt;/td&gt;\n      &lt;td&gt;جوّه &lt;span class=\&quot;k\&quot;&gt;Plan&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td class=\&quot;n\&quot;&gt;&lt;span class=\&quot;k\&quot;&gt;A/B testing&lt;/span&gt;&lt;/td&gt;\n      &lt;td&gt;إزاي تحسم تغيير واحد بالأرقام&lt;/td&gt;&lt;td&gt;جوّه &lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;\n&lt;/table&gt;\n&lt;p&gt;ولو السؤال طلب تقارن بين التلاتة، &lt;b&gt;ما تكتبش تلات تعريفات ورا بعض وتسيب الورقة&lt;/b&gt;. اكتب\n&lt;b&gt;شغلة&lt;/b&gt; كل واحدة و&lt;b&gt;مكانها&lt;/b&gt;، لأن ده اللي بيورّي إنك فاهم إنهم شغالين مع بعض.&lt;/p&gt;&quot;, &quot;&lt;p&gt;&lt;b&gt;وجملة واحدة تخرج بيها من الدرس:&lt;/b&gt;&lt;/p&gt;\n&lt;p&gt;&lt;b&gt;النسخة الأولى تخمين، والتحسين بيتقاس مش بيتحس.&lt;/b&gt;&lt;/p&gt;\n&lt;p&gt;كل حاجة في الدرس بتخدم الجملة دي:&lt;/p&gt;\n&lt;ul&gt;\n  &lt;li&gt;الهدف في &lt;span class=\&quot;k\&quot;&gt;Plan&lt;/span&gt; لازم يكون &lt;b&gt;رقم&lt;/b&gt;، عشان يتقاس.&lt;/li&gt;\n  &lt;li&gt;&lt;span class=\&quot;k\&quot;&gt;Check&lt;/span&gt; هي الخطوة اللي &lt;b&gt;بتقيس&lt;/b&gt;.&lt;/li&gt;\n  &lt;li&gt;الـ &lt;span class=\&quot;k\&quot;&gt;A/B testing&lt;/span&gt; بيحسم بـ&lt;b&gt;الأرقام&lt;/b&gt; مش بالآراء.&lt;/li&gt;\n  &lt;li&gt;وحتى &lt;span class=\&quot;k\&quot;&gt;design thinking&lt;/span&gt;، اللي مفيهاش أرقام، بتنتهي بـ\n  &lt;span class=\&quot;k\&quot;&gt;Test&lt;/span&gt; على &lt;b&gt;ناس حقيقية&lt;/b&gt;، مش على رأي الفريق.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;وأي سؤال فيه كلمة &lt;b&gt;repeated&lt;/b&gt; أو &lt;b&gt;iterative&lt;/b&gt;، الدرجة مش في أسماء الخطوات، الدرجة في\n&lt;b&gt;ليه بنكرر&lt;/b&gt;.&lt;/p&gt;&quot;]">
+<h2>The lesson question, answered</h2>
+
+<p class="gq">Why is improving a website a repeated loop rather than a one-time job, and how do
+teams decide what to change?</p>
+
+<p>A first version is only a guess, so teams improve continuously rather than once. The <b>PDCA
+cycle</b> repeats four steps, <b>Plan</b> (set a goal and plan a change), <b>Do</b> (make it),
+<b>Check</b> (measure the result) and <b>Act</b> (decide the next step), and its point is not
+completion in one round but gradual improvement through repetition.</p>
+
+<p>To decide what to change, <b>design thinking</b> works from the user's side through five steps,
+Empathize, Define, Ideate, Prototype and Test, moving back and forth rather than one-way, while
+<b>A/B testing</b> compares two options with real data, changing only one element at a time and
+deciding only after enough data. Together they make improvement small, measured and repeatable.</p>
+
+<div class="kf"><b>Key takeaway.</b> Improve in loops: PDCA for continuous improvement, design
+thinking from the user's side, and A/B testing to settle one change with data.</div>
+
+  </section>
+
+  <div class="end">
+    <h2>خلصت الدرس</h2>
+    <p>باقي الـ PDF فيه الأسئلة والتمارين بإجاباتها، وزيادة عليها Part C بعشر أسئلة ومفتاحها.</p>
+    <a class="btn" href="../../">كل الواجبات</a>
+  </div>
+
+  <p class="foot">Programming and Artificial Intelligence &middot; Egyptian Baccalaureate &middot; Year 2</p>
+</main>
+
+<script>
+const KEY = "learn-4-4-open";
+let open = {};
+try { open = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { open = {}; }
+function remember() { try { localStorage.setItem(KEY, JSON.stringify(open)); } catch (e) {} }
+
+document.querySelectorAll(".blk").forEach((blk, i) => {
+  const ways = JSON.parse(blk.dataset.ways || "[]");
+  if (!ways.length) return;
+
+  const wrap = document.createElement("div");
+  wrap.className = "ask";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  const cnt = document.createElement("span");
+  cnt.className = "cnt";
+  const panel = document.createElement("div");
+  panel.hidden = true;
+  wrap.append(btn, cnt, panel);
+  blk.append(wrap);
+
+  let at = typeof open[i] === "number" ? open[i] : -1;   // -1 means closed
+
+  function paint() {
+    if (at < 0) {
+      panel.hidden = true;
+      panel.innerHTML = "";
+      btn.textContent = "مش فاهم؟";
+      cnt.textContent = "";
+      return;
+    }
+    panel.hidden = false;
+    panel.className = "way";
+    panel.innerHTML = ways[at];
+    btn.textContent = at + 1 < ways.length ? "اشرحها بطريقة تانية" : "إخفاء";
+    cnt.textContent = ways.length > 1 ? "طريقة " + (at + 1) + " من " + ways.length : "";
+  }
+
+  btn.addEventListener("click", () => {
+    at = at + 1 < ways.length ? at + 1 : -1;
+    open[i] = at;
+    remember();
+    paint();
+  });
+  paint();
+});
+
+const prog = document.getElementById("prog");
+function scrolled() {
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  prog.style.width = (max > 0 ? Math.min(100, (h.scrollTop / max) * 100) : 0) + "%";
+}
+addEventListener("scroll", scrolled, { passive: true });
+addEventListener("resize", scrolled);
+scrolled();
+</script>
+</body>
+</html>

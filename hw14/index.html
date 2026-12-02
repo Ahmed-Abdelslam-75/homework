@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Site Is Never Finished &middot; Homework 14</title>
+<meta name="description" content="Six rounds on improving a website in loops: the PDCA cycle, the five steps of design thinking, and A/B testing. Homework 14 for Programming and AI.">
+<meta name="theme-color" content="#BDB5A4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Site Is Never Finished &middot; Homework 14">
+<meta property="og:description" content="The first version is only a guess. Six rounds on improving a website one measured change at a time.">
+<meta property="og:image" content="https://ahmed-abdelslam-75.github.io/homework/hw14/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FDFBF2' stroke='%231B2A4A' stroke-width='4'/%3E%3Cg stroke='%23CFE0EE' stroke-width='2'%3E%3Cpath d='M8 22h48M8 34h48M8 46h48'/%3E%3C/g%3E%3Cpath d='M18 6v52' stroke='%23E9A0A0' stroke-width='3'/%3E%3Cpath d='M30 40l8 8 16-20' stroke='%23D1372F' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap">
+<style>
+[hidden]{display:none!important}
+/* =====================================================================
+   The notebook skin for Homework 7.
+
+   One squared page you scroll down, a red margin the teacher marks in,
+   and handwriting for anything written by hand. Nothing here is shared
+   with the other six homeworks.
+   ===================================================================== */
+:root{
+  --paper:#FDFBF2; --grid:#CFE0EE; --marg:#E9A0A0; --ink:#1B2A4A; --soft:#6E7B96;
+  --pen:#D1372F; --ok:#1E8A5B; --amber:#B07A17; --hand:Kalam,"Comic Sans MS",cursive;
+  --title:Caveat,cursive; --body:Kalam,"Comic Sans MS",cursive;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#BDB5A4;color:var(--ink);font-family:var(--body);font-size:18.5px;line-height:1.95;
+  padding:14px 8px 40px}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}
+
+
+/* ---------- the page ---------- */
+.book{max-width:720px;margin:0 auto;background:var(--paper);border-radius:4px;position:relative;
+  box-shadow:0 16px 40px rgba(0,0,0,.3);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:27px 27px;padding-block:30px 46px;padding-inline:72px 24px}
+.book::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:54px;width:2px;background:var(--marg)}
+.spiral{position:absolute;top:0;bottom:0;inset-inline-start:14px;width:26px;display:flex;flex-direction:column;
+  justify-content:space-around;align-items:center;padding:26px 0;pointer-events:none}
+.spiral i{width:13px;height:13px;border-radius:50%;background:#C9BFAC;box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
+@media (max-width:560px){ .book{padding-block:24px 40px;padding-inline:56px 16px;background-size:24px 24px}
+  .book::before{inset-inline-start:42px} .spiral{inset-inline-start:10px;width:20px} .spiral i{width:10px;height:10px} }
+
+/* ---------- cover ---------- */
+.cover{border-bottom:2px dashed #C6CFDD;padding-bottom:16px;margin-bottom:10px}
+.cover .k{font-family:var(--body);font-size:13.5px;color:var(--soft);letter-spacing:.02em}
+.cover h1{font-family:var(--title);font-size:42px;line-height:1.05;margin:4px 0 2px;font-weight:700}
+.cover .sub{font-family:var(--title);font-size:25px;color:var(--soft);margin:0 0 14px}
+.nameline{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.nameline label{font-family:var(--title);font-size:26px;color:var(--pen)}
+.nameline input{flex:1;min-width:190px;border:0;border-bottom:2px solid var(--ink);background:transparent;
+  font-family:var(--title);font-size:27px;color:var(--ink);padding:0 6px 2px}
+.nameline input:focus{outline:none;border-bottom-color:var(--pen)}
+.meta{font-family:var(--title);font-size:21px;color:var(--soft);margin-top:8px}
+
+.warn{border:2px solid var(--pen);border-radius:4px;background:#FDEEED;padding:12px 14px;margin:14px 0}
+.warn b{color:var(--pen)}
+
+/* ---------- section headings ---------- */
+.sec{font-family:var(--title);font-size:30px;color:var(--ink);margin:34px 0 4px;position:relative}
+.sec::after{content:"";display:block;width:120px;height:3px;background:var(--amber);border-radius:3px;margin-top:2px;
+  opacity:.5}
+.sec .cnt{font-family:var(--body);font-size:14px;color:var(--soft)}
+
+/* ---------- a question ---------- */
+.q{position:relative;margin:0 0 30px;padding-top:4px}
+.q .n{font-family:var(--title);font-size:28px;color:var(--pen);margin-inline-end:9px;unicode-bidi:isolate;direction:ltr}
+.q .st{font-size:18.5px}
+.q .note-line{font-family:var(--body);font-size:15px;color:var(--soft)}
+.opts{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:3px}
+.pick{background:none;border:0;font:inherit;font-size:18.5px;color:var(--ink);cursor:pointer;text-align:start;
+  padding:5px 13px;border-radius:42% 58% 52% 48% / 58% 42% 58% 42%;direction:ltr;width:100%}
+.pick:hover{background:rgba(27,42,74,.06)}
+.pick .let{font-family:var(--title);font-size:24px;margin-inline-end:8px;color:var(--soft)}
+.pick.chosen{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.pick.good{box-shadow:inset 0 0 0 2.5px var(--ok);color:var(--ok)}
+.pick.bad{box-shadow:inset 0 0 0 2.5px var(--pen);color:var(--pen)}
+.pick[disabled]{cursor:default}
+
+/* match */
+.bank{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 10px;padding:9px 11px;border:2px dashed #C6CFDD;border-radius:4px}
+.bank .w{font:inherit;font-size:17px;border:0;background:#EFF4F9;border-radius:3px;padding:4px 11px;cursor:pointer;
+  color:var(--ink);direction:ltr}
+.bank .w:hover{background:#DDE8F2}
+.bank .w.used{opacity:.4}
+.mrow{display:flex;gap:10px;align-items:baseline;padding:5px 0;direction:ltr}
+.mrow .t{flex:1;direction:ltr;text-align:left}
+.blank{min-width:7.5em;border-bottom:2px dotted #8C9AB5;font-family:var(--title);font-size:24px;
+  color:var(--ink);background:none;border-top:0;border-inline:0;text-align:center;padding:0 7px;cursor:pointer;
+  direction:ltr}
+.blank.live{border-bottom-color:var(--pen);background:#FBF3D9}
+.blank.good{color:var(--ok);border-bottom-color:var(--ok)}
+.blank.bad{color:var(--pen);border-bottom-color:var(--pen);text-decoration:line-through}
+
+/* order */
+.orow{display:flex;gap:11px;align-items:center;padding:5px 0}
+.obox{width:40px;height:40px;flex:none;border:2px solid var(--ink);border-radius:3px;background:none;
+  font-family:var(--title);font-size:25px;color:var(--ink);cursor:pointer;line-height:1}
+.obox.good{border-color:var(--ok);color:var(--ok)}
+.obox.bad{border-color:var(--pen);color:var(--pen)}
+.orow .t{flex:1;direction:ltr;text-align:left;font-size:17.5px}
+.okbtn{font-family:var(--title);font-size:22px;background:none;border:2px solid var(--ink);border-radius:3px;padding:3px 18px;cursor:pointer;color:var(--ink);margin-top:6px}
+.okbtn[disabled]{opacity:.35;cursor:not-allowed}
+
+/* fill */
+.frow{padding:5px 0;direction:ltr;text-align:left}
+.wr{min-width:7em;border:0;border-bottom:2px dotted #8C9AB5;background:transparent;font-family:var(--title);
+  font-size:25px;color:var(--ink);text-align:center;padding:0 6px;direction:ltr}
+.wr:focus{outline:none;border-bottom-color:var(--pen);background:#FBF3D9}
+.wr.good{color:var(--ok);border-bottom-color:var(--ok)}
+.wr.bad{color:var(--pen);border-bottom-color:var(--pen)}
+
+/* essay */
+.marks{font-family:var(--title);font-size:22px;color:var(--pen);margin-inline-start:6px}
+.refer{margin:8px 0 6px;padding:8px 12px;border-inline-start:3px solid var(--amber);background:#FCF6E7}
+.refer .t{font-family:var(--body);font-size:14px;color:var(--amber);letter-spacing:.04em;text-transform:uppercase}
+.tick{display:flex;gap:9px;align-items:center;background:none;border:0;font:inherit;font-size:17px;
+  color:var(--ink);cursor:pointer;padding:3px 0;text-align:start;width:100%}
+.tick .box{width:21px;height:21px;flex:none;border:2px solid var(--amber);border-radius:3px;display:grid;
+  place-items:center;font-size:14px;color:var(--pen);font-family:var(--title)}
+.tick[aria-checked="true"] .lb{text-decoration:line-through;color:var(--soft)}
+.essaybox{width:100%;min-height:13rem;border:0;background:
+  repeating-linear-gradient(transparent,transparent 33px,#C6CFDD 33px,#C6CFDD 34px);
+  font-family:var(--body);font-size:18px;line-height:34px;color:var(--ink);padding:0 4px;resize:vertical;
+  direction:ltr;text-align:left}
+.essaybox:focus{outline:none;background-color:#FBF8E8}
+.wc{font-family:var(--body);font-size:14px;color:var(--soft);margin-top:4px}
+
+/* the red pen */
+.red{position:absolute;inset-inline-start:-58px;top:0;width:46px;text-align:center;font-family:var(--title);
+  color:var(--pen);font-size:34px;line-height:1;opacity:0;transform:rotate(-12deg);transition:opacity .25s}
+.red.on{opacity:1}
+.red.part{font-size:24px;line-height:1.2}
+@media (max-width:560px){ .red{inset-inline-start:-46px;width:38px;font-size:28px} }
+.pennote{display:none;margin-top:7px;font-family:var(--title);font-size:22px;color:var(--pen);line-height:1.4}
+.pennote.on{display:block}
+.pennote .en{display:block;margin-bottom:2px}
+
+.pennote .fix{color:var(--ok)}
+
+/* ---------- hand in ---------- */
+.handin{margin-top:36px;border-top:2px dashed #C6CFDD;padding-top:18px}
+.handin h2{font-family:var(--title);font-size:32px;margin:0 0 6px}
+.tally{display:grid;gap:4px;margin:10px 0 14px}
+.tally div{display:flex;gap:10px;align-items:baseline;font-size:17px}
+.tally .v{font-family:var(--title);font-size:22px;margin-inline-start:auto;unicode-bidi:isolate;direction:ltr}
+.tally .v.done{color:var(--ok)} .tally .v.open{color:var(--pen)}
+.send{font-family:var(--title);font-size:26px;background:var(--ink);color:var(--paper);border:0;border-radius:4px;
+  padding:12px 30px;cursor:pointer}
+.send:disabled{opacity:.45;cursor:not-allowed}
+.send.again{background:var(--pen)}
+.status{font-size:16px;margin-top:10px;min-height:1.6em}
+.status.bad{color:var(--pen)} .status.good{color:var(--ok)}
+.ghost{font-family:var(--body);font-size:15px;background:none;border:1.5px solid #C6CFDD;border-radius:3px;
+  padding:7px 14px;cursor:pointer;color:var(--soft);margin-inline-end:8px}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ---------- the marked summary ---------- */
+.result{margin-top:22px;border:2.5px solid var(--pen);border-radius:4px;padding:16px 18px;background:#FFF8F7}
+.result .big{font-family:var(--title);font-size:46px;color:var(--pen);line-height:1}
+.result .big span{font-size:24px;color:var(--soft)}
+.result .line{font-size:17px;margin-top:6px}
+.model{margin-top:12px;border-inline-start:3px solid var(--ok);padding:8px 12px;background:#F1F9F4}
+.model .t{font-family:var(--body);font-size:13.5px;color:var(--ok);letter-spacing:.04em;text-transform:uppercase}
+.model p{margin:4px 0 0;font-size:17px;direction:ltr;text-align:left}
+
+/* ---------- the bookmark tab ---------- */
+.tab bdi{unicode-bidi:isolate;direction:ltr}
+.tab{position:fixed;inset-inline-end:0;top:40%;background:var(--ink);color:var(--paper);
+  font-family:var(--title);font-size:21px;padding:10px 12px;border-radius:6px 0 0 6px;
+  box-shadow:-3px 3px 10px rgba(0,0,0,.25);z-index:5;text-align:center;line-height:1.1}
+.tab small{display:block;font-family:var(--body);font-size:11px;opacity:.75}
+
+.foot{max-width:720px;margin:14px auto 0;text-align:center;color:#6B6558;font-size:13px;
+  font-family:var(--body)}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} html{scroll-behavior:auto} }
+
+</style>
+</head>
+<body>
+
+<main class="book">
+  <div class="spiral"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="cover">
+    <div class="k">Programming and Artificial Intelligence &middot; Year 2</div>
+    <h1>A site is never finished</h1>
+    <p class="sub">Plan one change, measure it, then go round again</p>
+    <div class="nameline">
+      <label for="nameInput">Name</label>
+      <input id="nameInput" autocomplete="name" placeholder="write your name here">
+    </div>
+    <div class="meta">Date: <span id="today"></span></div>
+  </div>
+
+  <div id="paper"></div>
+</main>
+
+<div class="tab" id="tab"></div>
+<p class="foot">Programming and Artificial Intelligence &middot; Egyptian Baccalaureate &middot; Year 2</p>
+
+<noscript><p style="max-width:720px;margin:20px auto;background:#FDFBF2;padding:20px">
+This homework needs JavaScript. Please open the link in Chrome or Safari.</p></noscript>
+
+<script>
+const HW = {"id": "hw14", "title": "Homework 14: A Site Is Never Finished", "sheet": "Homework 14", "salt": "a-first-version-is-only-a-guess-so-go-round-again", "endpoint": "https://script.google.com/macros/s/AKfycbwlkc3-gi4B4E7s3xEKEeDWZsyU8OstLs-Rr2UFe1bbHEDYSTV_1KKZ4ljDQ6nc1MUt/exec", "screens": [{"type": "mcq", "round": 0, "ids": ["Q1"], "q": "Which term describes a method that drives improvement by repeatedly applying Plan, Do, Check and Act?", "options": ["Design thinking", "PDCA cycle", "A/B testing", "Continuous improvement"]}, {"type": "mcq", "round": 0, "ids": ["Q2"], "q": "During the Plan stage of PDCA, what should the team do?", "options": ["Adopt whatever worked and then revise the plan.", "Carry out the change on the site immediately.", "Measure the results and compare them with the baseline.", "Set a clear goal and plan an appropriate change."]}, {"type": "mcq", "round": 0, "ids": ["Q3"], "q": "What does the Act step of the PDCA cycle mean when the change has achieved the goal that was set?", "options": ["Approving the change, or extending it to more of the site.", "Restarting the whole process from the Empathize stage again.", "Measuring the bounce rate only, without making any adjustment.", "Completely abandoning the plan and taking the site down."]}, {"type": "mcq", "round": 0, "ids": ["Q4"], "q": "Which statement best describes continuous improvement?", "options": ["Change several elements at the same time, to move faster.", "Rely on the developer's view rather than on the users.", "Improve gradually, through repeated cycles.", "Build the website perfectly once, and never modify it."]}, {"type": "mcq", "round": 0, "ids": ["Q5"], "q": "Which stage of design thinking involves understanding users' experiences and needs through observation, questions and research?", "options": ["Empathize", "Test", "Define", "Ideate"]}, {"type": "mcq", "round": 0, "ids": ["Q6"], "q": "Which stage of design thinking involves quickly creating a testable version based on the ideas?", "options": ["Test", "Define", "Empathize", "Prototype"]}, {"type": "mcq", "round": 0, "ids": ["Q7"], "q": "Which definition best describes A/B testing?", "options": ["A method for analysing only the numerical data a site collects about its pages.", "Prepare two versions, compare them using a predefined metric, and distribute the visits between them as randomly as possible.", "A way of drawing a wireframe that fixes where each block of a page will sit.", "A computing approach based on quantum mechanics rather than on ordinary bits."]}, {"type": "mcq", "round": 0, "ids": ["Q8"], "q": "In an A/B test meant to isolate the effect of changing one element, such as the colour of a purchase button, what should be done?", "options": ["Keep the difference between the two versions clear and limited to that element.", "Change several elements at the same time to make the effect larger.", "Avoid using numerical measures, and judge the two versions by eye.", "Rely on intuition, without waiting to collect enough data."]}, {"type": "mcq", "round": 0, "ids": ["Q9"], "q": "What is the term for the way of thinking for discovering problems and generating solutions from the perspective of the user?", "options": ["PDCA cycle", "A/B testing", "Design thinking", "Continuous improvement"]}, {"type": "mcq", "round": 0, "ids": ["Q10"], "q": "What is the term for the method in which two versions are prepared and compared with data to see which is more effective?", "options": ["Design thinking", "A/B testing", "Empathize", "PDCA cycle"]}, {"type": "mcq", "round": 0, "ids": ["Q11"], "q": "Which description best matches the Test stage of design thinking?", "options": ["Generate as many possible ideas for a solution as you can.", "Understand the users through observation and well chosen questions.", "Allow users to try the prototype, and collect their feedback.", "Define exactly which problem is going to be solved this time."]}, {"type": "mcq", "round": 0, "ids": ["Q12"], "q": "Which action corresponds to Check in the PDCA cycle?", "options": ["Measure the bounce rate after the change, against the baseline.", "Change the design of the home page according to the plan.", "Adopt the change that worked, or extend it further.", "Set the goal of reducing the bounce rate by 10 per cent."]}, {"type": "mcq", "round": 0, "ids": ["Q13"], "q": "Which of the following is NOT appropriate when conducting an A/B test meant to isolate the effect of one element?", "options": ["Decide only after a sufficient amount of data has been collected.", "Prepare two versions and compare them using real data.", "Show each of the two versions to actual users of the site.", "Change several elements at the same time in version B."]}, {"type": "mcq", "round": 0, "ids": ["Q14"], "q": "Which statement best describes the concept of the website improvement process?", "options": ["It is enough to improve the visual design of the pages.", "It is important to improve gradually, by repeating evaluation and improvement.", "If a perfect website is built at first, no improvement is needed.", "Every improvement should be decided by A/B testing on its own."]}, {"type": "mcq", "round": 0, "ids": ["Q15"], "q": "Which statement best describes design thinking?", "options": ["A method in which experts find interface problems using rules of thumb.", "A method that uses numerical data to analyse how a website is used.", "A way of thinking that discovers problems and generates solutions from the user's point of view.", "A method for drawing the rough layout of a page before it is built."]}, {"type": "mcq", "round": 0, "ids": ["Q16"], "q": "A team measures the sign up rate four weeks after a change and finds the goal was not reached. Which step of the cycle is this?", "options": ["Check", "Act", "Plan", "Do"]}, {"type": "mcq", "round": 0, "ids": ["Q17"], "q": "An A/B test is stopped after 25 visitors because version B is slightly ahead. What is wrong with that?", "options": ["The test should have changed several elements at the same time.", "Too little data has been collected for a small lead to be trusted.", "Two versions of a page should never be compared with each other.", "A/B testing cannot be used on a page where anything is being sold."]}, {"type": "mcq", "round": 0, "ids": ["Q18"], "q": "In which step of the PDCA cycle is design thinking most useful?", "options": ["Do, because it is how the change is published to the site.", "Check, because it is how the result of a change is measured.", "Act, because it is how the next improvement is approved.", "Plan, because it is how the team decides what to change."]}, {"type": "mcq", "round": 0, "ids": ["Q19"], "q": "Which step of design thinking comes immediately after Define?", "options": ["Ideate", "Prototype", "Test", "Empathize"]}, {"type": "tf", "round": 1, "ids": ["Q20"], "q": "The PDCA cycle is used in quality management and business improvement as well as on websites."}, {"type": "tf", "round": 1, "ids": ["Q21"], "q": "A prototype is meant to be quick and rough, so that an idea can be tried before it is built properly."}, {"type": "tf", "round": 1, "ids": ["Q22"], "q": "Design thinking discovers problems from the developer's point of view."}, {"type": "tf", "round": 1, "ids": ["Q23"], "q": "Once a PDCA cycle has been run through once, the improvement is finished."}, {"type": "tf", "round": 1, "ids": ["Q24"], "q": "In an A/B test the visits are divided between the two versions, and both versions are shown to real users."}, {"type": "tf", "round": 1, "ids": ["Q25"], "q": "After the Test stage, a team may go back to the Empathize or the Define stage."}, {"type": "tf", "round": 1, "ids": ["Q26"], "q": "Changing several elements at once in an A/B test makes it clearer which element caused the result."}, {"type": "match", "round": 2, "ids": ["Q27", "Q28", "Q29", "Q30", "Q31"], "note": "Give every activity its step of the PDCA cycle. An answer is used more than once.", "choices": ["Plan", "Do", "Check", "Act"], "rows": ["Set the goal of raising form completion from 40 per cent to 50 per cent.", "Measure the completion rate after the change and compare it with 40 per cent.", "Publish the shortened registration form on the live site.", "Approve the change and extend it to the other forms on the site.", "Decide that the single change this round will be removing two fields."], "reuse": true}, {"type": "match", "round": 2, "ids": ["Q32", "Q33", "Q34", "Q35", "Q36"], "note": "Give every description its step of design thinking.", "choices": ["Empathize", "Define", "Ideate", "Prototype", "Test"], "rows": ["Understanding users' experiences and needs through observation and questions.", "Quickly creating a testable version based on the ideas.", "Clarifying exactly which problem is to be solved.", "Letting users try the version and collecting their feedback.", "Generating as many possible solutions as you can."], "reuse": false}, {"type": "order", "round": 3, "ids": ["Q37", "Q38", "Q39", "Q40"], "note": "A team wants to raise the completion rate of a registration form from 40 per cent to 50 per cent. Put one PDCA round in order.", "top": "First", "bottom": "Last", "items": ["Measure the completion rate four weeks later and compare it with 40 per cent", "Set the goal: take form completion from 40 per cent to 50 per cent", "It reached 52 per cent, so keep the short form and choose the next thing to fix", "Shorten the form from nine fields to five, and publish it"]}, {"type": "fill", "round": 4, "ids": ["Q41", "Q42", "Q43", "Q44", "Q45", "Q46"], "note": "The passage the textbook asks you to complete. Each answer in the bank is used once.", "bank": ["Check", "PDCA", "Do", "A/B testing", "Plan", "Act"], "rows": [{"before": "As a method for improving websites, there is the", "after": "cycle."}, {"before": "It repeats four steps:", "after": ", in which goals are set;"}, {"before": "then", "after": ", in which the plan is executed;"}, {"before": "then", "after": ", in which results are measured;"}, {"before": "and", "after": ", in which improvement measures are considered."}, {"before": "Also useful is", "after": ", in which two patterns are prepared and compared with data."}]}, {"type": "fill", "round": 4, "ids": ["Q47", "Q48", "Q49", "Q50"], "note": "Four more lines from the lesson. Each answer in the bank is used once.", "bank": ["prototype", "user", "Ideate", "Empathize"], "rows": [{"before": "Design thinking discovers problems from the perspective of the", "after": "."}, {"before": "The first of its five steps is", "after": ", where you understand what the user finds hard."}, {"before": "The step that generates many ideas for a solution is", "after": "."}, {"before": "A quick, testable draft of an idea is called a", "after": "."}]}, {"type": "essay", "round": 5, "ids": ["E1"], "q": "Explain why website improvement is an iterative process rather than a one-time task, and explain how the PDCA cycle helps organise that improvement. [Assessment book page 81, First Period]", "marks": 4, "refer": ["why one version cannot be final", "what each of the four steps contributes"]}, {"type": "essay", "round": 5, "ids": ["E2"], "q": "Name the five steps of design thinking, and briefly explain Empathize and Define. [Assessment book page 82, First Period]", "marks": 4, "refer": ["the five names in order", "what each of the two steps produces"]}, {"type": "essay", "round": 5, "ids": ["E3"], "q": "Explain how A/B testing compares two versions. Refer to the importance of a predefined metric, an analysis plan and a sufficient sample. [Assessment book page 84, Third Period]", "marks": 4, "refer": ["how the visits are divided", "why the measure is agreed in advance"]}, {"type": "essay", "round": 5, "ids": ["E4"], "q": "Distinguish between the PDCA cycle, design thinking and A/B testing, in terms of the purpose of each and how each one is carried out. [Assessment book page 86, Model C]", "marks": 4, "refer": ["the purpose of each", "how each one is carried out"]}], "rounds": [{"era": "Never finished", "tag": "Loop", "eraName": "The first version is only a guess", "title": "Quick picks", "how": "Choose one answer, then it is marked straight away."}, {"era": "Read it twice", "tag": "Check", "eraName": "The sentences that cost marks", "title": "True or false", "how": "Is the statement true or false?"}, {"era": "Which step", "tag": "Sort", "eraName": "Every activity to the step it belongs to", "title": "Sort it", "how": "Give every row its answer. Some answers are used more than once."}, {"era": "One round", "tag": "Order", "eraName": "Plan, do, check, act, on a real form", "title": "Put it in order", "how": "Number the steps, then ask for them to be marked."}, {"era": "The words", "tag": "Words", "eraName": "The terms the exam uses", "title": "Fill the gap", "how": "Type the missing word, or tap one from the word bank."}, {"era": "Your verdict", "tag": "You", "eraName": "Your own words", "title": "Explain it", "how": "Write full answers in English, in your own words and without any AI help. El Bashmohandes marks these."}], "minutes": 50, "arTime": "about 50 minutes", "kicker": "Homework 14 · Programming and AI", "h1": ["A site is ", "never ", "finished"], "lead": "Six rounds on improving a website after it is already live: the four steps of the PDCA cycle, the five steps of design thinking, and the two rules that make an A/B test worth trusting. Most of the questions are the assessment book's own."};
+const KEYBLOB = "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";
+/* ===== Part A: data, state, scoring ===== */
+const ROUNDS = (typeof HW !== "undefined" && HW.rounds) ? HW.rounds : [
+  { era: "1940s–60s", tag: "40s", eraName: "Birth of the computer", title: "Quick picks", how: "Choose one answer, then tap Check. Once checked, it is locked in." },
+  { era: "1970s–80s", tag: "70s", eraName: "Personal computers", title: "○ or ×", how: "Is the statement true (○) or false (×)?" },
+  { era: "1990s", tag: "90s", eraName: "The Internet", title: "Match it", how: "Give every situation its answer, then check the whole set." },
+  { era: "2000s", tag: "00s", eraName: "Smartphones", title: "Put it in order", how: "Move each card up or down until the order is right, then check." },
+  { era: "2010s", tag: "10s", eraName: "The cloud", title: "Fill the gap", how: "Type the missing word, or tap one from the word bank." },
+  { era: "Now", tag: "Now", eraName: "Generative AI", title: "Explain it", how: "Write full answers in English, like in the exam, in your own words and without any AI help. El Bashmohandes marks these." }
+];
+const TYPE_LABEL = { mcq: "Quick pick", tf: "True or false", match: "Match it", order: "In order", fill: "Fill the gap", essay: "Explain it" };
+
+const $ = (s, r) => (r || document).querySelector(s);
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else if (k === "svg") n.innerHTML = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat(Infinity)) if (c !== null && c !== undefined && c !== false) n.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return n;
+}
+const ICON = {
+  check: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  cross: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  half: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg>',
+  grid: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>',
+  bolt: '<svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2L4 14h6.5L9.5 22 20 9.5h-6.8z"/></svg>',
+  up: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>',
+  down: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  send: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11.5L21 3l-6.5 18-3.5-7.5z"/><path d="M11 13.5L21 3"/></svg>',
+  arrow: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  back: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
+};
+
+/* answer key, scrambled so it is not readable in the page source */
+const KEY = (function () {
+  const raw = atob(KEYBLOB), pass = HW.salt, bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i) ^ pass.charCodeAt(i % pass.length);
+  return JSON.parse(new TextDecoder().decode(bytes));
+})();
+
+const SCREENS = HW.screens;
+const AUTO_TOTAL = SCREENS.filter((s) => s.type !== "essay").reduce((a, s) => a + s.ids.length, 0);
+const ESSAY_MARKS = SCREENS.filter((s) => s.type === "essay").reduce((a, s) => a + s.marks, 0);
+
+/* ---------- state, kept on this device ---------- */
+const STORE = "hw-" + HW.id + "-v2";
+function fresh() {
+  return { name: "", view: "start", answers: {}, ticks: {}, checked: {}, visited: {}, streak: 0, best: 0,
+           startedAt: null, sent: null, submissionId: null };
+}
+let S = fresh();
+try { const raw = localStorage.getItem(STORE); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
+function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
+
+/* ---------- is this browser actually keeping anything? ----------
+   A private tab on an iPhone throws the answers away the moment the tab closes, and Safari clears a site it
+   has not seen for a week. The page cannot stop either one, so it checks that writing works, asks to keep the
+   storage, and lets the student carry a copy of their own. */
+const STORE_OK = (function () {
+  try {
+    const probe = STORE + "-probe";
+    localStorage.setItem(probe, "1");
+    const ok = localStorage.getItem(probe) === "1";
+    localStorage.removeItem(probe);
+    return ok;
+  } catch (e) { return false; }
+})();
+function answeredCount() { return SCREENS.reduce((a, s, i) => a + (hasAnswer(i) ? 1 : 0), 0); }
+
+/* A copy the student keeps in their own Files, which nothing on the phone clears. */
+function backupBlob() {
+  return new Blob([JSON.stringify({ app: "homework", hw: HW.id, name: S.name, savedAt: new Date().toISOString(),
+                                    answered: answeredCount(), state: S }, null, 1)], { type: "application/json" });
+}
+function saveBackup() {
+  const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
+  const url = URL.createObjectURL(backupBlob());
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = (HW.id + "-" + (S.name || "answers") + "-" + stamp + ".json").replace(/\s+/g, "-");
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+function readBackup(file) {
+  return new Promise((resolve) => {
+    const r = new FileReader();
+    r.onerror = () => resolve(null);
+    r.onload = () => {
+      try {
+        const d = JSON.parse(String(r.result));
+        resolve(d && d.state && d.hw === HW.id ? d : null);
+      } catch (e) { resolve(null); }
+    };
+    r.readAsText(file);
+  });
+}
+
+/* ---------- scoring ---------- */
+function norm(s) {
+  return String(s || "").toLowerCase().replace(/[‘’`´]/g, "'").replace(/[^a-z0-9.,'\/ ]/g, " ")
+    .replace(/\s+/g, " ").trim().replace(/[.,]+$/, "").trim();
+}
+function orderOf(i) {
+  const s = SCREENS[i];
+  const cur = S.answers["order-" + i];
+  return Array.isArray(cur) && cur.length === s.items.length ? cur : s.items.map((_, k) => k);
+}
+/* one entry per point: {id, ok, given, correct} */
+function itemResults(i) {
+  const s = SCREENS[i], k = KEY.screens[i], A = S.answers;
+  if (s.type === "mcq") {
+    const v = A[s.ids[0]];
+    return [{ id: s.ids[0], ok: v === k.answer, given: typeof v === "number" ? "ABCD"[v] + ". " + s.options[v] : "no answer", correct: "ABCD"[k.answer] + ". " + s.options[k.answer] }];
+  }
+  if (s.type === "tf") {
+    const v = A[s.ids[0]];
+    const t = (b) => (b ? "True" : "False");
+    return [{ id: s.ids[0], ok: v === k.answer, given: typeof v === "boolean" ? t(v) : "no answer", correct: t(k.answer) }];
+  }
+  if (s.type === "match") return s.ids.map((id, r) => {
+    const v = A[id];
+    return { id, ok: v === k.answers[r], given: typeof v === "number" ? s.choices[v] : "no answer", correct: s.choices[k.answers[r]] };
+  });
+  if (s.type === "order") {
+    const cur = orderOf(i);
+    return s.ids.map((id, p) => ({ id, ok: cur[p] === k.correct[p], given: s.items[cur[p]], correct: s.items[k.correct[p]] }));
+  }
+  if (s.type === "fill") return s.ids.map((id, r) => {
+    const v = String(A[id] || "").trim();
+    return { id, ok: k.accept[r].map(norm).includes(norm(v)), given: v || "no answer", correct: k.show[r] };
+  });
+  return [];
+}
+function screenScore(i) { const r = itemResults(i); return { got: r.filter((x) => x.ok).length, of: r.length }; }
+function hasAnswer(i) {
+  const s = SCREENS[i], A = S.answers;
+  if (s.type === "mcq" || s.type === "tf") return A[s.ids[0]] !== undefined;
+  if (s.type === "order") return !!S.visited[i];
+  if (s.type === "essay") return String(A[s.ids[0]] || "").trim().length > 0;
+  return s.ids.some((id) => A[id] !== undefined && String(A[id]).trim() !== "");
+}
+function screenState(i) {
+  const s = SCREENS[i];
+  if (s.type === "essay") return hasAnswer(i) ? "essay" : "";
+  if (S.checked[i]) { const sc = screenScore(i); return sc.got === sc.of ? "good" : sc.got === 0 ? "bad" : "part"; }
+  return hasAnswer(i) ? "seen" : "";
+}
+function totals() {
+  let got = 0;
+  const rounds = ROUNDS.map((r, ri) => ({ title: r.title, got: 0, of: 0 }));
+  SCREENS.forEach((s, i) => {
+    if (s.type === "essay") return;
+    const sc = screenScore(i);
+    rounds[s.round].of += sc.of;
+    if (S.checked[i]) { rounds[s.round].got += sc.got; got += sc.got; }
+  });
+  return { got, of: AUTO_TOTAL, rounds: rounds.filter((r) => r.of > 0) };
+}
+function checkedCorrect() {
+  let n = 0;
+  SCREENS.forEach((s, i) => { if (S.checked[i] && s.type !== "essay") n += screenScore(i).got; });
+  return n;
+}
+
+/* ---------- HUD ---------- */
+function currentRound() {
+  if (S.view.startsWith("round:")) return Number(S.view.slice(6));
+  if (S.view.startsWith("q:")) return SCREENS[Number(S.view.slice(2))].round;
+  if (S.view === "finish" || S.view === "result") return ROUNDS.length;
+  return -1;
+}
+function renderHud() {
+  const hud = $("#hud");
+  hud.hidden = S.view === "start";
+  if (hud.hidden) return;
+  const cr = currentRound();
+  $("#tl").replaceChildren(
+    el("div", { class: "tl-track" }, el("div", { class: "tl-fill", style: "width:" + Math.max(0, Math.min(100, (cr / (ROUNDS.length - 1)) * 100)) + "%" })),
+    ...ROUNDS.map((r, ri) => el("button", {
+      class: "era" + (ri < cr ? " done" : ri === cr ? " now" : ""), type: "button", title: r.era + ": " + r.title,
+      "aria-label": "Round " + (ri + 1) + ", " + r.title, onclick: () => go("round:" + ri)
+    }, el("span", { class: "dot" }), el("span", { class: "lab", text: r.tag }))));
+  $("#statOk").replaceChildren(el("span", { svg: ICON.check }), String(checkedCorrect()));
+  const st = $("#statStreak");
+  st.replaceChildren(el("span", { svg: ICON.bolt }), String(S.streak));
+  st.classList.toggle("hot", S.streak >= 3);
+  st.title = "Streak: " + S.streak + " in a row (best " + S.best + ")";
+}
+
+/* ===== The notebook renderer for Homework 7 =====
+   One page, every question written down the sheet, marked in red pen in the margin the moment it is
+   answered. State, scoring and storage all come from app_a.js, which the other homeworks share, so an
+   answer is scored here exactly as it would be there. Sending reuses the same payload shape, so the rows
+   land in the same sheet under the same headings. */
+
+const PAPER = document.getElementById("paper");
+const TAB = document.getElementById("tab");
+
+if (!S.startedAt) { S.startedAt = new Date().toISOString(); save(); }
+if (!S.submissionId) { S.submissionId = "s-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8); save(); }
+
+/* ---------- small helpers ---------- */
+function nodeFor(i) { return document.getElementById("q" + i); }
+function markOf(i) { return nodeFor(i).querySelector(".red"); }
+function penOf(i) { return nodeFor(i).querySelector(".pennote"); }
+
+function allFilled(i) {
+  const s = SCREENS[i], A = S.answers;
+  if (s.type === "mcq" || s.type === "tf") return A[s.ids[0]] !== undefined;
+  if (s.type === "match") return s.ids.every((id) => A[id] !== undefined);
+  if (s.type === "fill") return s.ids.every((id) => String(A[id] || "").trim() !== "");
+  if (s.type === "order") return !!S.visited[i];
+  return false;
+}
+
+function progress() {
+  const auto = SCREENS.filter((s) => s.type !== "essay");
+  const done = SCREENS.reduce((a, s, i) => a + (s.type !== "essay" && S.checked[i] ? s.ids.length : 0), 0);
+  const written = SCREENS.filter((s, i) => s.type === "essay" && hasAnswer(i)).length;
+  TAB.innerHTML = "<bdi>" + done + " / " + AUTO_TOTAL + "</bdi><small>marked</small>";
+  const t = document.getElementById("tally");
+  if (t) {
+    t.innerHTML = "";
+    const row = (label, v, ok) => {
+      const d = document.createElement("div");
+      d.innerHTML = '<span>' + label + '</span><span class="v ' + (ok ? "done" : "open") + '"><bdi>' + v + "</bdi></span>";
+      t.appendChild(d);
+    };
+    row("Questions marked", done + " / " + AUTO_TOTAL, done === AUTO_TOTAL);
+    row("Right so far", checkedCorrect() + " / " + AUTO_TOTAL, false);
+    row("Written answers", written + " / " + essayCount(), written === essayCount());
+  }
+  const btn = document.getElementById("sendBtn");
+  if (btn && !S.sent) btn.disabled = !S.name.trim();
+}
+function essayCount() { return SCREENS.filter((s) => s.type === "essay").length; }
+
+/* ---------- marking ---------- */
+function mark(i) {
+  if (S.checked[i]) return;
+  S.checked[i] = true;
+  const res = itemResults(i), k = KEY.screens[i], s = SCREENS[i];
+  const got = res.filter((r) => r.ok).length;
+  S.streak = got === res.length ? S.streak + 1 : 0;
+  S.best = Math.max(S.best || 0, S.streak);
+  save();
+
+  const node = nodeFor(i), red = markOf(i), pen = penOf(i);
+  if (s.type === "mcq" || s.type === "tf") {
+    const picks = node.querySelectorAll(".pick");
+    picks.forEach((b, idx) => {
+      b.disabled = true;
+      b.classList.remove("chosen");
+      const isAnswer = s.type === "tf" ? (idx === 0) === k.answer : idx === k.answer;
+      const chosen = s.type === "tf" ? S.answers[s.ids[0]] === (idx === 0) : S.answers[s.ids[0]] === idx;
+      if (isAnswer) b.classList.add("good");
+      else if (chosen) b.classList.add("bad");
+    });
+  }
+  if (s.type === "match") {
+    node.querySelectorAll(".blank").forEach((bl, r) => {
+      bl.classList.remove("live");
+      bl.classList.add(res[r].ok ? "good" : "bad");
+      if (!res[r].ok) bl.textContent = s.choices[k.answers[r]];
+      bl.disabled = true;
+    });
+    node.querySelectorAll(".bank .w").forEach((w) => w.disabled = true);
+  }
+  if (s.type === "fill") {
+    node.querySelectorAll(".wr").forEach((inp, r) => {
+      inp.readOnly = true;
+      inp.classList.add(res[r].ok ? "good" : "bad");
+      if (!res[r].ok) inp.value = k.show[r];
+    });
+  }
+  if (s.type === "order") {
+    const cur = orderOf(i);
+    const rightPos = {};
+    k.correct.forEach((item, pos) => { rightPos[item] = pos + 1; });
+    node.querySelectorAll(".obox").forEach((b) => b.disabled = true);
+    node.querySelectorAll(".orow").forEach((row, idx) => {
+      const box = row.querySelector(".obox");
+      const given = cur.indexOf(idx) + 1;
+      const want = rightPos[idx];
+      box.classList.add(given === want ? "good" : "bad");
+      box.textContent = want;
+    });
+    const btn = node.querySelector(".okbtn");
+    if (btn) btn.remove();
+  }
+
+  red.textContent = got === res.length ? "✓" : got === 0 ? "✗" : got + "/" + res.length;
+  red.className = "red on" + (got && got < res.length ? " part" : "");
+  let why = k.why || "";
+  let ar = k.ar || "";
+  if (s.type === "match" || s.type === "fill" || s.type === "order") {
+    const wrong = res.filter((r) => !r.ok).length;
+    why = wrong === 0 ? "All correct."
+      : s.type === "order"
+        ? (res.length - wrong) + " of " + res.length + " right. The numbers in red are the right order."
+        : (res.length - wrong) + " of " + res.length + " right. What is written in red is the right answer.";
+    ar = "";
+  }
+  const english = s.type === "mcq" || s.type === "tf";
+  const head = got === res.length ? "" : fixLine(i, res);
+  pen.innerHTML =
+    (english
+      ? '<span class="en' + (got === res.length ? " fix" : "") + '">' + head + why + "</span>"
+      : '<span class="en">' + head + why + "</span>") +
+    "";
+  pen.classList.add("on");
+  progress();
+}
+
+function fixLine(i, res) {
+  const s = SCREENS[i];
+  if (s.type === "mcq" || s.type === "tf") return "→ " + res[0].correct + ". ";
+  return "";
+}
+
+/* ---------- builders for each kind of question ---------- */
+function qShell(i, number, stem, extra) {
+  const d = document.createElement("div");
+  d.className = "q";
+  d.id = "q" + i;
+  d.innerHTML = '<span class="red"></span>' +
+    '<span class="n">' + number + ".</span>" +
+    '<span class="st en">' + stem + "</span>" +
+    (extra ? '<span class="marks">' + extra + "</span>" : "") +
+    '<div class="pennote"></div>';
+  return d;
+}
+
+function buildChoice(i, d) {
+  const s = SCREENS[i];
+  const ul = document.createElement("ul");
+  ul.className = "opts";
+  const labels = s.type === "tf" ? ["True", "False"] : s.options;
+  labels.forEach((o, k) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.className = "pick";
+    b.type = "button";
+    b.innerHTML = '<span class="let">' + "abcd"[k] + ")</span>" + o;
+    const val = s.type === "tf" ? (k === 0) : k;
+    if (S.answers[s.ids[0]] === val) b.classList.add("chosen");
+    b.onclick = () => {
+      if (S.checked[i]) return;
+      S.answers[s.ids[0]] = val;
+      save();
+      ul.querySelectorAll(".pick").forEach((x) => x.classList.remove("chosen"));
+      b.classList.add("chosen");
+      mark(i);
+    };
+    li.appendChild(b);
+    ul.appendChild(li);
+  });
+  d.querySelector(".pennote").before(ul);
+}
+
+function buildMatch(i, d) {
+  const s = SCREENS[i];
+  const wrap = document.createElement("div");
+  const bank = document.createElement("div");
+  bank.className = "bank";
+  const rows = document.createElement("div");
+  let live = null;
+
+  const paint = () => {
+    bank.querySelectorAll(".w").forEach((w, c) => {
+      const used = !s.reuse && s.ids.some((id) => S.answers[id] === c);
+      w.classList.toggle("used", used);
+    });
+  };
+
+  s.choices.forEach((c, ci) => {
+    const w = document.createElement("button");
+    w.className = "w";
+    w.type = "button";
+    w.textContent = c;
+    w.onclick = () => {
+      if (S.checked[i] || !live) return;
+      const r = Number(live.dataset.row);
+      if (!s.reuse) s.ids.forEach((id, rr) => { if (rr !== r && S.answers[id] === ci) { delete S.answers[id]; rows.querySelectorAll(".blank")[rr].textContent = "......"; } });
+      S.answers[s.ids[r]] = ci;
+      live.textContent = c;
+      live.classList.remove("live");
+      live = null;
+      save();
+      paint();
+      if (allFilled(i)) mark(i);
+    };
+    bank.appendChild(w);
+  });
+
+  s.rows.forEach((t, r) => {
+    const row = document.createElement("div");
+    row.className = "mrow";
+    row.innerHTML = '<span class="t en">' + t + "</span>";
+    const bl = document.createElement("button");
+    bl.className = "blank";
+    bl.type = "button";
+    bl.dataset.row = r;
+    const cur = S.answers[s.ids[r]];
+    bl.textContent = cur === undefined ? "......" : s.choices[cur];
+    bl.onclick = () => {
+      if (S.checked[i]) return;
+      rows.querySelectorAll(".blank").forEach((x) => x.classList.remove("live"));
+      bl.classList.add("live");
+      live = bl;
+    };
+    row.appendChild(bl);
+    rows.appendChild(row);
+  });
+
+  const hint = document.createElement("p");
+  hint.className = "note-line en";
+  hint.textContent = s.note;
+  wrap.append(hint, bank, rows);
+  d.querySelector(".pennote").before(wrap);
+  paint();
+}
+
+function buildOrder(i, d) {
+  const s = SCREENS[i];
+  const wrap = document.createElement("div");
+  const hint = document.createElement("p");
+  hint.className = "note-line en";
+  hint.textContent = "Write the order in the boxes: 1 for the first step, and so on. Tap a box to change its number.";
+  wrap.appendChild(hint);
+  const cur = orderOf(i).slice();
+  const seats = s.items.map((_, k) => k);
+
+  s.items.forEach((t, k) => {
+    const row = document.createElement("div");
+    row.className = "orow";
+    const box = document.createElement("button");
+    box.className = "obox";
+    box.type = "button";
+    const posOf = () => cur.indexOf(k);
+    box.textContent = posOf() >= 0 && S.visited[i] ? posOf() + 1 : "";
+    box.onclick = () => {
+      if (S.checked[i]) return;
+      const taken = seats.map((p) => cur[p]);
+      const now = Number(box.textContent || 0);
+      const next = now >= s.items.length ? 0 : now + 1;
+      box.textContent = next || "";
+      const chosen = [];
+      wrap.querySelectorAll(".obox").forEach((b, idx) => {
+        const v = Number(b.textContent || 0);
+        if (v) chosen.push([v, idx]);
+      });
+      const seen = {};
+      let clash = false;
+      chosen.forEach(([v]) => { if (seen[v]) clash = true; seen[v] = 1; });
+      const ready = chosen.length === s.items.length && !clash;
+      if (ready) {
+        const order = [];
+        chosen.sort((a, b2) => a[0] - b2[0]).forEach(([, idx]) => order.push(idx));
+        S.answers["order-" + i] = order;
+        save();
+      }
+      const ok = wrap.querySelector(".okbtn");
+      if (ok) ok.disabled = !ready;
+    };
+    row.appendChild(box);
+    const t2 = document.createElement("span");
+    t2.className = "t en";
+    t2.textContent = t;
+    row.appendChild(t2);
+    wrap.appendChild(row);
+  });
+  const ok = document.createElement("button");
+  ok.className = "okbtn";
+  ok.type = "button";
+  ok.textContent = "Done, mark it";
+  ok.disabled = !S.answers["order-" + i];
+  ok.onclick = () => {
+    if (S.checked[i] || ok.disabled) return;
+    S.visited[i] = true;
+    save();
+    mark(i);
+    ok.remove();
+  };
+  wrap.appendChild(ok);
+  d.querySelector(".pennote").before(wrap);
+}
+
+function buildFill(i, d) {
+  const s = SCREENS[i];
+  const wrap = document.createElement("div");
+  const hint = document.createElement("p");
+  hint.className = "note-line en";
+  hint.textContent = s.note;
+  wrap.appendChild(hint);
+  s.rows.forEach((r, k) => {
+    const row = document.createElement("div");
+    row.className = "frow en";
+    row.append(document.createTextNode(r.before + " "));
+    const inp = document.createElement("input");
+    inp.className = "wr";
+    inp.value = S.answers[s.ids[k]] || "";
+    inp.placeholder = "......";
+    inp.autocomplete = "off";
+    inp.oninput = () => { S.answers[s.ids[k]] = inp.value; save(); };
+    inp.onblur = () => { if (!S.checked[i] && allFilled(i)) mark(i); };
+    inp.onkeydown = (e) => { if (e.key === "Enter") inp.blur(); };
+    row.appendChild(inp);
+    row.append(document.createTextNode(" " + r.after));
+    wrap.appendChild(row);
+  });
+  const bank = document.createElement("div");
+  bank.className = "bank";
+  s.bank.forEach((w) => {
+    const b = document.createElement("span");
+    b.className = "w";
+    b.textContent = w;
+    bank.appendChild(b);
+  });
+  wrap.insertBefore(bank, wrap.children[1]);
+  d.querySelector(".pennote").before(wrap);
+}
+
+function buildEssay(i, d) {
+  const s = SCREENS[i], id = s.ids[0];
+  const wrap = document.createElement("div");
+  if (s.refer && s.refer.length) {
+    const ref = document.createElement("div");
+    ref.className = "refer";
+    ref.innerHTML = '<div class="t">in your answer, refer to</div>';
+    s.refer.forEach((r, k) => {
+      const b = document.createElement("button");
+      b.className = "tick";
+      b.type = "button";
+      const key = id + "-" + k;
+      b.setAttribute("aria-checked", S.ticks[key] ? "true" : "false");
+      b.innerHTML = '<span class="box">' + (S.ticks[key] ? "✓" : "") + '</span><span class="lb en">' + r + "</span>";
+      b.onclick = () => {
+        S.ticks[key] = !S.ticks[key];
+        save();
+        b.setAttribute("aria-checked", S.ticks[key] ? "true" : "false");
+        b.querySelector(".box").textContent = S.ticks[key] ? "✓" : "";
+      };
+      ref.appendChild(b);
+    });
+    wrap.appendChild(ref);
+  }
+  const ta = document.createElement("textarea");
+  ta.className = "essaybox";
+  ta.value = S.answers[id] || "";
+  ta.placeholder = "Write your answer in English here";
+  const wc = document.createElement("div");
+  wc.className = "wc";
+  const count = () => {
+    const n = (ta.value.trim().match(/\S+/g) || []).length;
+    wc.textContent = n + (n === 1 ? " word" : " words") + (S.sent ? "" : " · saved as you write");
+  };
+  ta.oninput = () => { S.answers[id] = ta.value; save(); count(); progress(); };
+  if (S.sent) ta.readOnly = true;
+  count();
+  wrap.append(ta, wc);
+  d.querySelector(".pennote").before(wrap);
+}
+
+/* ---------- lay the whole notebook out ---------- */
+function layout() {
+  let round = -1, number = 0;
+  SCREENS.forEach((s, i) => {
+    if (s.round !== round) {
+      round = s.round;
+      const h = document.createElement("p");
+      h.className = "sec";
+      const n = SCREENS.filter((x) => x.round === round).reduce((a, x) => a + x.ids.length, 0);
+      h.innerHTML = ROUNDS[round].title + ' <span class="cnt">(' + n +
+        (s.type === "essay" ? " marks" : " points") + ")</span>";
+      PAPER.appendChild(h);
+    }
+    number++;
+    const stem = s.type === "essay" ? s.q
+      : s.type === "mcq" || s.type === "tf" ? s.q
+      : s.note ? "" : "";
+    const d = qShell(i, number,
+      s.type === "match" ? "Match each one." : s.type === "order" ? "Put these in order." :
+      s.type === "fill" ? "Complete the sentences." : stem,
+      s.type === "essay" ? "[" + s.marks + "]" : "");
+    if (s.type === "mcq" || s.type === "tf") buildChoice(i, d);
+    else if (s.type === "match") buildMatch(i, d);
+    else if (s.type === "order") buildOrder(i, d);
+    else if (s.type === "fill") buildFill(i, d);
+    else buildEssay(i, d);
+    PAPER.appendChild(d);
+    if (S.checked[i]) replay(i, d);
+  });
+  handIn();
+  progress();
+  if (S.sent) showResult();
+}
+
+/* a question that was already marked before the page was reopened */
+function replay(i, d) {
+  S.checked[i] = false;
+  const s = SCREENS[i];
+  if (s.type === "order") S.visited[i] = true;
+  mark(i);
+}
+
+/* ---------- hand in ---------- */
+function handIn() {
+  const box = document.createElement("div");
+  box.className = "handin";
+  box.id = "handin";
+  box.innerHTML = '<h2>Hand it in</h2>' +
+    '<div class="tally" id="tally"></div>' +
+    '<p class="note-line">Once you hand in, your answers go to El Bashmohandes and nothing can be ' +
+    'changed. He marks the written answers himself.</p>' +
+    '<button class="send" id="sendBtn" type="button" disabled>Hand in to El Bashmohandes</button>' +
+    '<p class="status" id="status"></p>' +
+    '<p style="margin-top:12px"><button class="ghost" id="bk">Save a copy to this phone</button>' +
+    '<button class="ghost" id="rd">Open a copy you saved</button>' +
+    '<input id="rdf" type="file" accept="application/json" hidden></p>';
+  PAPER.appendChild(box);
+
+  document.getElementById("sendBtn").onclick = send;
+  document.getElementById("bk").onclick = () => saveBackup();
+  document.getElementById("rd").onclick = () => document.getElementById("rdf").click();
+  document.getElementById("rdf").onchange = (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (f) readBackup(f).then(() => location.reload()).catch(() => alert("That file is not a copy of this homework."));
+  };
+}
+
+function fmtDate(d) {
+  try { return new Date(d).toLocaleString("en-GB", { day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit" }); }
+  catch (e) { return String(d); }
+}
+function countWords(a) { return (String(a).trim().match(/\S+/g) || []).length; }
+
+function buildPayload() {
+  const now = new Date();
+  const results = [];
+  SCREENS.forEach((s, i) => { if (s.type !== "essay") itemResults(i).forEach((r) => results.push(r)); });
+  const t = totals();
+  const pct = Math.round((t.got / t.of) * 100);
+  const mistakes = results.filter((r) => !r.ok).map((r) => ({ id:r.id, lesson:KEY.lessons[r.id], given:r.given, correct:r.correct }));
+  const essays = SCREENS.map((s, i) => [s, i]).filter(([s]) => s.type === "essay").map(([s, i]) => {
+    const id = s.ids[0], a = String(S.answers[id] || "").trim();
+    return { id, lesson:KEY.lessons[id], marks:s.marks, question:s.q, answer:a, words:countWords(a) };
+  });
+  const minutes = S.startedAt ? Math.round((now - new Date(S.startedAt)) / 60000) : "";
+  const columns = [
+    ["Submitted at", fmtDate(now)], ["Student", S.name], ["Score", t.got], ["Out of", t.of], ["Percent", pct + "%"],
+    ["Essay mark /" + ESSAY_MARKS + " (you fill)", ""], ["Mistakes", mistakes.length],
+    ["Minutes since starting", minutes], ["Best streak", S.best]
+  ];
+  t.rounds.forEach((r) => columns.push([r.title, r.got + "/" + r.of]));
+  results.forEach((r) => columns.push([r.id + " [" + KEY.lessons[r.id] + "]", (r.ok ? "✓ " : "✗ ") + r.given + (r.ok ? "" : "  →  " + r.correct)]));
+  essays.forEach((e) => columns.push([e.id + " [" + e.lesson + "] /" + e.marks, e.answer || "(no answer)"]));
+  columns.push(["Submission ID", S.submissionId]);
+  return { homework:HW.title, sheet:HW.sheet, submissionId:S.submissionId, name:S.name, submittedAt:now.toISOString(),
+           minutes, score:t.got, outOf:t.of, percent:pct, essayMarks:ESSAY_MARKS, bestStreak:S.best,
+           rounds:t.rounds, mistakes, essays, columns };
+}
+
+async function send() {
+  const btn = document.getElementById("sendBtn"), status = document.getElementById("status");
+  if (!S.name.trim()) { status.className = "status bad"; status.textContent = "Write your name at the top first."; return; }
+  const open = SCREENS.filter((s, i) => s.type !== "essay" && !S.checked[i]).length;
+  const blank = SCREENS.filter((s, i) => s.type === "essay" && !hasAnswer(i)).length;
+  if ((open || blank) && !btn.classList.contains("again")) {
+    btn.classList.add("again");
+    btn.textContent = "Hand in anyway";
+    status.className = "status bad";
+    status.textContent = "You still have " + (open ? open + " question" + (open === 1 ? "" : "s") + " unanswered" : "") +
+      (open && blank ? " and " : "") + (blank ? blank + " empty written answer" + (blank === 1 ? "" : "s") : "") +
+      ". Tap again to hand in as it is.";
+    return;
+  }
+  if (!HW.endpoint) {
+    status.className = "status bad";
+    status.textContent = "Sending is not switched on yet. Tell El Bashmohandes and keep this page: your answers are saved.";
+    return;
+  }
+  SCREENS.forEach((s, i) => { if (s.type !== "essay") S.checked[i] = true; });
+  save();
+  const payload = JSON.stringify(buildPayload());
+  btn.disabled = true;
+  status.className = "status";
+  status.textContent = "Sending to El Bashmohandes...";
+  let reached = false, refused = false;
+  try {
+    const res = await fetch(HW.endpoint, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" },
+                                           body:payload, redirect:"follow" });
+    let data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (data && data.ok) reached = true;
+    else if (data && data.ok === false) refused = true;
+    else reached = res.ok;
+  } catch (e) {
+    try {
+      await fetch(HW.endpoint, { method:"POST", mode:"no-cors",
+                                 headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:payload });
+      reached = true;
+    } catch (e2) { reached = false; }
+  }
+  if (refused || !reached) {
+    btn.disabled = false;
+    status.className = "status bad";
+    status.textContent = refused
+      ? "It reached the sheet but was not saved. Tap hand in again, and if it happens twice tell El Bashmohandes."
+      : "The connection dropped. Your answers are saved: try again when you are back online.";
+    return;
+  }
+  S.sent = new Date().toISOString();
+  save();
+  status.className = "status good";
+  status.textContent = "Handed in. " + fmtDate(S.sent);
+  btn.textContent = "Handed in";
+  showResult();
+}
+
+function showResult() {
+  if (document.getElementById("result")) return;
+  const t = totals(), pct = Math.round((t.got / t.of) * 100);
+  const box = document.createElement("div");
+  box.className = "result";
+  box.id = "result";
+  let html = '<div class="big">' + t.got + " <span>/ " + t.of + " · " + pct + "%</span></div>" +
+    '<div class="line">That is the mark for the questions with one right answer. The written answers (' +
+    ESSAY_MARKS + ' marks) are marked by El Bashmohandes himself.</div>';
+  t.rounds.forEach((r) => { html += '<div class="line">' + r.title + ": <b>" + r.got + " / " + r.of + "</b></div>"; });
+  box.innerHTML = html;
+  SCREENS.forEach((s, i) => {
+    if (s.type !== "essay") return;
+    const k = KEY.screens[i];
+    if (!k || !k.model) return;
+    const m = document.createElement("div");
+    m.className = "model";
+    m.innerHTML = '<div class="t">model answer &middot; ' + s.marks + ' marks</div><p class="en">' + k.model + "</p>";
+    box.appendChild(m);
+  });
+  document.getElementById("handin").appendChild(box);
+  document.querySelectorAll(".essaybox").forEach((t2) => t2.readOnly = true);
+  box.scrollIntoView({ behavior:"smooth", block:"start" });
+}
+
+/* ---------- name, warning, boot ---------- */
+const nameInput = document.getElementById("nameInput");
+nameInput.value = S.name || "";
+nameInput.oninput = () => { S.name = nameInput.value; save(); progress(); };
+if (S.sent) nameInput.readOnly = true;
+document.getElementById("today").textContent = new Date().toLocaleDateString("en-GB",
+  { day:"numeric", month:"long", year:"numeric" });
+
+if (!STORE_OK) {
+  const w = document.createElement("div");
+  w.className = "warn";
+  w.innerHTML = "<b>This browser is keeping nothing.</b> If you close the page your answers are gone. " +
+    "Open the link in a normal tab, not a Private one, or finish the homework in one sitting.";
+  PAPER.appendChild(w);
+}
+
+layout();
+
+</script>
+</body>
+</html>
