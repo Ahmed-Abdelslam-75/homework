@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Right Medium &middot; Homework 16</title>
+<meta name="description" content="Six rounds on media: what each one does well, and how to choose and combine them. Homework 16 for Programming and AI.">
+<meta name="theme-color" content="#060B20">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Right Medium &middot; Homework 16">
+<meta property="og:description" content="No medium is best for everything. Six rounds on matching the medium to the purpose and the audience. Answer, check, and see which level you reach.">
+<meta property="og:image" content="https://ahmed-abdelslam-75.github.io/homework/hw16/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060B20'/%3E%3Cg stroke='%2327E1C1' stroke-width='3'%3E%3Cpath d='M16 20L32 32L48 20M16 44L32 32L48 44M16 20L16 44'/%3E%3C/g%3E%3Cg fill='%23060B20' stroke='%2327E1C1' stroke-width='3'%3E%3Ccircle cx='16' cy='20' r='5'/%3E%3Ccircle cx='16' cy='44' r='5'/%3E%3Ccircle cx='48' cy='20' r='5'/%3E%3Ccircle cx='48' cy='44' r='5'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='6' fill='%23FFB020'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&family=Tajawal:wght@400;500;700&family=Unbounded:wght@500;600;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+:root{
+  --night:#060B20; --navy:#0B1437; --panel:#111B45; --panel-2:#16235A; --panel-3:#1C2B6B;
+  --line:rgba(127,147,184,.22); --line-2:rgba(127,147,184,.38);
+  --ice:#E6F0FA; --ice-2:#B7C6DD; --muted:#7F93B8;
+  --cyan:#27E1C1; --cyan-2:#8FF3E2; --cyan-t:rgba(39,225,193,.12);
+  --amber:#FFB020; --amber-t:rgba(255,176,32,.13);
+  --coral:#FF6B6B; --coral-t:rgba(255,107,107,.13);
+  --display:"Unbounded","Arial Black",Impact,system-ui,sans-serif;
+  --sans:"Atkinson Hyperlegible",Arial,"Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,"Courier New",monospace;
+  --arabic:"Tajawal","Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;
+  --r:18px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ice);font-family:var(--sans);font-size:17px;line-height:1.5;
+  background:
+    radial-gradient(900px 520px at 8% -8%,rgba(39,225,193,.13),transparent 62%),
+    radial-gradient(800px 560px at 108% 104%,rgba(255,176,32,.09),transparent 60%),
+    var(--night);
+  background-attachment:fixed;padding-inline:16px;padding-block:0 120px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(183,198,221,.10) 1px,transparent 1.4px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 70%);mask-image:linear-gradient(180deg,#000 0%,transparent 70%)}
+.app{position:relative;z-index:1;max-width:680px;margin-inline:auto}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--cyan-2);outline-offset:3px;border-radius:8px}
+.ar{font-family:var(--arabic);direction:rtl;text-align:right;letter-spacing:0;line-height:1.8}
+.mono{font-family:var(--mono)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.icon{width:1em;height:1em;flex:none;display:inline-block;vertical-align:-.125em}
+
+/* ---------- HUD ---------- */
+.hud{position:sticky;top:0;z-index:20;margin-inline:-16px;padding:10px 16px 12px;
+  background:rgba(6,11,32,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hud-in{max-width:680px;margin-inline:auto;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"map tl stats";gap:14px;align-items:center}
+.map-btn{grid-area:map;width:42px;height:42px;border-radius:12px;border:1px solid var(--line-2);background:var(--panel);display:grid;place-items:center;font-size:20px;color:var(--ice)}
+.map-btn:hover{border-color:var(--cyan)}
+.stats{grid-area:stats;display:flex;gap:6px}
+.stat{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:13px;font-weight:700;padding:6px 9px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat.ok{color:var(--cyan)}
+.stat.streak{color:var(--amber)}
+.stat.streak.hot{background:var(--amber-t);border-color:rgba(255,176,32,.5)}
+.tl{grid-area:tl;position:relative;display:grid;grid-template-columns:repeat(6,1fr);padding-top:2px}
+.tl-track{position:absolute;left:calc(100%/12);right:calc(100%/12);top:8px;height:2px;background:var(--line-2);border-radius:2px}
+.tl-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--cyan),var(--cyan-2));border-radius:2px;box-shadow:0 0 12px rgba(39,225,193,.6);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.era{position:relative;display:grid;justify-items:center;gap:4px;background:none;border:0;padding:0;color:var(--muted)}
+.era .dot{width:14px;height:14px;border-radius:50%;background:var(--night);border:2px solid var(--line-2);transition:all .3s}
+.era .lab{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.era.done .dot{background:var(--cyan);border-color:var(--cyan)}
+.era.now .dot{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 5px rgba(255,176,32,.18);animation:pulse 2s infinite}
+.era.now .lab{color:var(--ice)}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(255,176,32,0)}}
+@media (max-width:520px){
+  .hud-in{grid-template-columns:auto 1fr;grid-template-areas:"map stats" "tl tl";row-gap:10px}
+  .stats{justify-self:end}
+}
+
+/* ---------- views ---------- */
+.view{padding-top:22px;animation:enter .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kicker{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.grad{background:linear-gradient(95deg,var(--cyan) 0%,var(--cyan-2) 45%,var(--ice) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- start ---------- */
+.hero{position:relative;margin-top:18px;border-radius:26px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(22,35,90,.85),rgba(11,20,55,.92))}
+.net{display:block;width:100%;height:230px}
+.hero-body{position:relative;padding:4px 24px 26px;display:grid;gap:14px;margin-top:-54px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(36px,10vw,62px);line-height:1;letter-spacing:-.025em}
+.hero .lead{color:var(--ice-2);font-size:18px;max-width:34rem}
+.rounds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.rcard{padding:12px;border-radius:14px;background:rgba(6,11,32,.45);border:1px solid var(--line);display:grid;gap:2px}
+.rcard .yr{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--amber)}
+.rcard .nm{font-family:var(--display);font-size:13px;font-weight:600;line-height:1.2}
+.rcard .ct{font-family:var(--mono);font-size:11px;color:var(--muted)}
+@media (max-width:420px){.rounds{grid-template-columns:repeat(2,1fr)}}
+.join{margin-top:18px;padding:22px;border-radius:22px;background:var(--panel);border:1px solid var(--line);display:grid;gap:12px}
+.join label{font-family:var(--display);font-size:15px;font-weight:600}
+.name{width:100%;padding:16px 18px;border-radius:14px;border:2px solid var(--line-2);background:var(--night);font-size:20px;font-weight:700;color:var(--ice)}
+.name::placeholder{color:#4F618A;font-weight:400}
+.name:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(39,225,193,.15)}
+.err{color:var(--coral);font-weight:700;font-size:15px}
+.note{color:var(--muted);font-size:14.5px}
+.note.ar{font-size:15px}
+
+/* ---------- round intro ---------- */
+.round{min-height:62vh;display:grid;align-content:center;justify-items:center;text-align:center;gap:14px;position:relative;padding-block:30px}
+.rings{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:-1}
+.rings span{position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(39,225,193,.25);animation:ring 3.6s cubic-bezier(.2,.6,.3,1) infinite}
+.rings span:nth-child(2){animation-delay:1.2s}
+.rings span:nth-child(3){animation-delay:2.4s}
+@keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(2.4);opacity:0}}
+.round .decade{font-family:var(--display);font-weight:800;font-size:clamp(52px,17vw,104px);line-height:.95;letter-spacing:-.03em}
+.round .era-name{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.round h2{font-family:var(--display);font-size:clamp(24px,6vw,32px);font-weight:700;margin-top:6px}
+.round .how{color:var(--ice-2);max-width:28rem}
+.round .count{font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:16px;padding:16px 22px;font-family:var(--display);font-size:15px;font-weight:700;letter-spacing:.01em;text-decoration:none;transition:transform .12s,box-shadow .2s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn.primary{color:#04112B;background:linear-gradient(135deg,var(--cyan-2),var(--cyan) 55%,#1BC3A7);box-shadow:0 8px 28px rgba(39,225,193,.32),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.primary:hover{box-shadow:0 10px 34px rgba(39,225,193,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.amber{color:#1D1302;background:linear-gradient(135deg,#FFD27A,var(--amber));box-shadow:0 8px 28px rgba(255,176,32,.3)}
+.btn.ghost{color:var(--ice);background:var(--panel);border:1px solid var(--line-2)}
+.btn[disabled]{opacity:.38;box-shadow:none;cursor:not-allowed}
+.btn.wide{width:100%}
+
+/* ---------- question screen ---------- */
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip-type{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--cyan-t);color:var(--cyan)}
+.chip-type.essay{background:var(--amber-t);color:var(--amber)}
+.qnum{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ice-2)}
+.qpos{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stem{margin-top:16px;font-size:clamp(20px,5.2vw,24px);line-height:1.38;font-weight:700;letter-spacing:-.005em}
+.instr{margin-top:8px;color:var(--ice-2);font-size:16px}
+.body{margin-top:20px;display:grid;gap:10px}
+
+.opt{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);color:var(--ice);font-size:17px;line-height:1.4;transition:border-color .15s,background .15s,transform .12s}
+.opt:hover:not([disabled]){border-color:var(--line-2);background:var(--panel-2)}
+.opt:active:not([disabled]){transform:scale(.985)}
+.opt .key{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--mono);font-size:14px;font-weight:700;background:var(--night);border:1px solid var(--line-2);transition:all .15s}
+.opt[aria-checked="true"]{border-color:var(--cyan);background:var(--cyan-t)}
+.opt[aria-checked="true"] .key{background:var(--cyan);color:#04112B;border-color:var(--cyan)}
+.opt[disabled]{cursor:default}
+.opt.right{border-color:var(--cyan);background:rgba(39,225,193,.16)}
+.opt.right .key{background:var(--cyan);color:#04112B;border-color:var(--cyan)}
+.opt.wrong{border-color:var(--coral);background:var(--coral-t);animation:shake .42s}
+.opt.wrong .key{background:var(--coral);color:#2A0606;border-color:var(--coral)}
+.opt.dim{opacity:.5}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.opt.right.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1.4)}
+@keyframes pop{40%{transform:scale(1.03)}}
+
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tf .opt{flex-direction:column;justify-content:center;gap:6px;padding:22px 10px;min-height:150px}
+.tf .glyph{font-family:var(--display);font-size:58px;line-height:1;font-weight:500}
+.tf .word{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ice-2)}
+
+/* match */
+.mrow{border-radius:16px;border:1.5px solid var(--line);background:var(--panel);padding:14px 16px;display:grid;gap:10px}
+.mrow .mt{display:flex;gap:12px;align-items:flex-start}
+.mrow .n{flex:none;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted);padding-top:3px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{padding:9px 13px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--night);color:var(--ice-2);font-size:15px;font-weight:700;transition:all .15s}
+.pick:hover:not([disabled]){border-color:var(--cyan);color:var(--ice)}
+.pick[aria-checked="true"]{background:var(--cyan);border-color:var(--cyan);color:#04112B}
+.pick[disabled]{cursor:default}
+.pick.right{background:var(--cyan);border-color:var(--cyan);color:#04112B}
+.pick.wrong{background:var(--coral);border-color:var(--coral);color:#2A0606}
+.pick.dim{opacity:.35}
+.mrow.good{border-color:rgba(39,225,193,.6)}
+.mrow.bad{border-color:rgba(255,107,107,.6)}
+
+/* order */
+.ends{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:8px}
+.orow{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.orow .pos{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:13px;background:var(--night);border:1px solid var(--line-2)}
+.orow .ot{flex:1;font-weight:700}
+.orow .mv{display:flex;gap:6px}
+.orow .mv button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line-2);background:var(--night);display:grid;place-items:center;font-size:18px;color:var(--ice)}
+.orow .mv button:hover:not([disabled]){border-color:var(--cyan)}
+.orow .mv button[disabled]{opacity:.25;cursor:default}
+.orow.moved{border-color:var(--cyan)}
+.orow.good{border-color:rgba(39,225,193,.7);background:rgba(39,225,193,.1)}
+.orow.bad{border-color:rgba(255,107,107,.7);background:var(--coral-t)}
+.orow .fix{font-size:14px;color:var(--ice-2);font-weight:400}
+
+/* fill */
+.bank{position:sticky;top:112px;z-index:5;padding:12px;border-radius:16px;background:rgba(17,27,69,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px dashed var(--line-2);display:grid;gap:8px}
+@media (min-width:521px){.bank{top:78px}}
+.bank .picks{gap:6px}
+.bank .pick.used{opacity:.4}
+.frow{padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);display:flex;gap:12px;align-items:flex-start}
+.frow .n{flex:none;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted);padding-top:9px}
+.frow .s{line-height:2.4;font-size:17px}
+.blank{display:inline-block;width:8.5em;max-width:100%;padding:4px 10px;border:0;border-bottom:2.5px solid var(--cyan);border-radius:10px 10px 4px 4px;background:var(--night);color:var(--cyan-2);font-weight:700;text-align:center;font-size:17px}
+.blank:focus{outline:none;box-shadow:0 0 0 3px rgba(39,225,193,.25)}
+.blank.right{border-bottom-color:var(--cyan);background:rgba(39,225,193,.16);color:var(--ice)}
+.blank.wrong{border-bottom-color:var(--coral);background:var(--coral-t);color:var(--ice);text-decoration:line-through;text-decoration-color:var(--coral)}
+.fix-inline{display:inline-block;margin-left:6px;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--cyan);line-height:1.4}
+
+/* essay */
+.marks{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--amber);padding:5px 10px;border-radius:999px;border:1px solid rgba(255,176,32,.45)}
+.refer{padding:14px 16px;border-radius:16px;background:var(--amber-t);border:1px solid rgba(255,176,32,.28);display:grid;gap:10px}
+.refer .t{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.tick{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:10px;border:0;background:rgba(6,11,32,.35);color:var(--ice);font-size:16px}
+.tick .box{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--amber);display:grid;place-items:center;font-size:13px;color:#1D1302}
+.tick[aria-checked="true"] .box{background:var(--amber)}
+.tick[aria-checked="true"] .lb{color:var(--ice-2);text-decoration:line-through;text-decoration-color:rgba(255,176,32,.7)}
+textarea.essay{width:100%;min-height:22rem;padding:18px;border-radius:18px;border:1.5px solid var(--line-2);background:var(--night);color:var(--ice);font-size:18px;line-height:1.65;resize:vertical}
+textarea.essay:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 4px rgba(255,176,32,.14)}
+textarea.essay[readonly]{opacity:.85}
+.wc{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wc .bar{flex:1;height:6px;border-radius:6px;background:var(--panel-2);overflow:hidden}
+.wc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),#FFD27A);border-radius:6px;transition:width .3s}
+.wc .saved{color:var(--cyan)}
+.model{padding:16px;border-radius:16px;border:1px solid rgba(39,225,193,.35);background:var(--cyan-t);display:grid;gap:8px}
+.model .t{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+.model .h{font-size:14.5px;color:var(--ice-2)}
+
+/* feedback */
+.fb{margin-top:18px;padding:16px 18px;border-radius:18px;display:grid;gap:8px;animation:enter .35s cubic-bezier(.2,.8,.2,1) both}
+.fb.good{background:linear-gradient(135deg,rgba(39,225,193,.18),rgba(39,225,193,.06));border:1px solid rgba(39,225,193,.45)}
+.fb.bad{background:linear-gradient(135deg,rgba(255,107,107,.16),rgba(255,107,107,.05));border:1px solid rgba(255,107,107,.45)}
+.fb.part{background:linear-gradient(135deg,rgba(255,176,32,.16),rgba(255,176,32,.05));border:1px solid rgba(255,176,32,.45)}
+.fb .hd{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:18px;font-weight:700}
+.fb.good .hd{color:var(--cyan)}
+.fb.bad .hd{color:var(--coral)}
+.fb.part .hd{color:var(--amber)}
+.fb .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px;color:#04112B}
+.fb.good .ic{background:var(--cyan)}
+.fb.bad .ic{background:var(--coral)}
+.fb.part .ic{background:var(--amber)}
+.fb .ans{font-weight:700}
+.fb .ar{color:var(--ice-2);font-size:15.5px}
+
+/* sticky action bar */
+.actions{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(6,11,32,0),rgba(6,11,32,.92) 30%)}
+.actions-in{max-width:680px;margin-inline:auto;display:flex;gap:10px}
+.actions-in .btn.primary,.actions-in .btn.amber{flex:1}
+
+/* map drawer */
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(3,6,18,.66);animation:fade .2s both}
+@keyframes fade{from{opacity:0}}
+.drawer{position:fixed;left:0;right:0;bottom:0;z-index:31;max-height:86vh;overflow:auto;padding:18px 16px 28px;border-radius:24px 24px 0 0;background:var(--navy);border-top:1px solid var(--line-2);animation:up .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.drawer-in{max-width:680px;margin-inline:auto;display:grid;gap:18px}
+.drawer-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.drawer-hd h2{font-family:var(--display);font-size:20px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--ice-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.mapgrp{display:grid;gap:8px}
+.mapgrp .t{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+.cell{height:40px;border-radius:10px;border:1.5px solid var(--line-2);background:transparent;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ice-2)}
+.cell.seen{background:var(--panel-2);color:var(--ice)}
+.cell.good{background:var(--cyan);border-color:var(--cyan);color:#04112B}
+.cell.bad{background:var(--coral);border-color:var(--coral);color:#2A0606}
+.cell.part{background:var(--amber);border-color:var(--amber);color:#1D1302}
+.cell.essay{border-color:var(--amber);color:var(--amber)}
+.cell.here{box-shadow:0 0 0 3px var(--ice)}
+
+/* finish + result */
+.panel{margin-top:18px;padding:22px;border-radius:22px;background:var(--panel);border:1px solid var(--line);display:grid;gap:14px}
+.big-title{font-family:var(--display);font-weight:800;font-size:clamp(30px,8vw,44px);line-height:1.05;letter-spacing:-.02em}
+.checklist{display:grid;gap:8px}
+.ck{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--night);border:1px solid var(--line)}
+.ck .d{flex:none;width:12px;height:12px;border-radius:50%}
+.ck .x{flex:1}
+.ck .v{font-family:var(--mono);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.linkbtn{background:none;border:0;padding:0;color:var(--cyan);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.status{display:flex;align-items:center;gap:10px;font-weight:700;min-height:1.5em}
+.status.bad{color:var(--coral)}
+.status.good{color:var(--cyan)}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line-2);border-top-color:var(--cyan);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.result{text-align:center;justify-items:center;padding-block:34px 26px;background:radial-gradient(420px 260px at 50% 0%,rgba(39,225,193,.16),transparent 70%),var(--panel)}
+.ring{position:relative;width:210px;height:210px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-content:center;gap:2px}
+.ring .sc{font-family:var(--display);font-weight:800;font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
+.ring .of{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.level{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.bars{display:grid;gap:10px;width:100%;text-align:left}
+.brow{display:grid;grid-template-columns:minmax(6.5rem,9rem) 1fr auto;gap:12px;align-items:center;font-size:14.5px}
+.brow .tr{height:10px;border-radius:10px;background:var(--night);overflow:hidden}
+.brow .tr i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--cyan),var(--cyan-2));width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.brow .v{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.foot{margin-top:34px;text-align:center;color:var(--muted);font-size:13px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+.view.still{animation:none}
+.opt.still{animation:none}
+</style>
+</head>
+<body>
+<header class="hud" id="hud" hidden>
+  <div class="hud-in">
+    <button class="map-btn" id="mapBtn" type="button" aria-label="Open the question map"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button>
+    <nav class="tl" id="tl" aria-label="Rounds"></nav>
+    <div class="stats">
+      <span class="stat ok" id="statOk" title="Correct answers so far"></span>
+      <span class="stat streak" id="statStreak"></span>
+    </div>
+  </div>
+</header>
+<main class="app">
+  <div id="view"></div>
+  <p class="foot">Programming and Artificial Intelligence · Egyptian Baccalaureate · Year 2</p>
+</main>
+<div class="actions" id="actions" hidden><div class="actions-in" id="actionsIn"></div></div>
+<noscript><p style="padding:24px;color:#E6F0FA">This homework needs JavaScript. Please open the link in Chrome or Safari.</p></noscript>
+<script>
+const HW = {"id": "hw16", "title": "Homework 16: The Right Medium", "sheet": "Homework 16", "salt": "no-medium-is-best-for-everything-so-match-and-combine", "endpoint": "https://script.google.com/macros/s/AKfycbwlkc3-gi4B4E7s3xEKEeDWZsyU8OstLs-Rr2UFe1bbHEDYSTV_1KKZ4ljDQ6nc1MUt/exec", "screens": [{"type": "mcq", "round": 0, "ids": ["Q1"], "q": "Which medium depends on sound only and can be followed while carrying out other tasks?", "options": ["Television", "Radio", "Website", "Newspaper"]}, {"type": "mcq", "round": 0, "ids": ["Q2"], "q": "Which medium allows its users to post and share information rapidly?", "options": ["Newspaper", "Television", "SNS", "Radio"]}, {"type": "mcq", "round": 0, "ids": ["Q3"], "q": "Which medium is printed, remains physically available, can be read without an Internet connection, and contains text and images?", "options": ["Television", "Newspaper", "Website", "Radio"]}, {"type": "mcq", "round": 0, "ids": ["Q4"], "q": "Which strength of websites is closest in meaning to the short word \"global\"?", "options": ["Two-way interaction with users is possible on the page", "Diverse information such as text and images can be combined", "Information on the site can be updated at any time", "It can be accessed from almost anywhere in the world"]}, {"type": "mcq", "round": 0, "ids": ["Q5"], "q": "A school website posts news and has a form for parents' questions. How does the media comparison table describe its direction of communication?", "options": ["Basically one-way, but two-way interaction is possible through forms", "Fully two-way, because users can post and share information freely", "Basically two-way; it becomes one-way if the form is removed", "One-way like a newspaper; forms do not make interaction possible"]}, {"type": "mcq", "round": 0, "ids": ["Q6"], "q": "For which pair of media does the \"information conveyed\" column include no text at all?", "options": ["Radio and website", "Newspaper and SNS", "Television and radio", "Television and newspaper"]}, {"type": "mcq", "round": 0, "ids": ["Q7"], "q": "Which of these short words is NOT one of the website strengths?", "options": ["Global", "Two-way", "Diverse", "Fast"]}, {"type": "mcq", "round": 0, "ids": ["Q8"], "q": "The website constraint \"Normally requires an Internet connection\" is followed by the note \"(unless the page is cached)\". What is the role of this note?", "options": ["An exception to the need for an Internet connection", "A separate strength that suits people with no connection", "A reason for choosing a website to inform many at once", "A sign that the page loads at the same speed everywhere"]}, {"type": "mcq", "round": 0, "ids": ["Q9"], "q": "Which conclusion can correctly be drawn from the media comparison table?", "options": ["Every medium that conveys video allows two-way interaction", "Not every medium that conveys video lets its users respond", "Every medium that conveys text can be read without the Internet", "Every one-way medium in the table conveys no audio at all"]}, {"type": "mcq", "round": 0, "ids": ["Q10"], "q": "A campaign's budget rules out television, and its goal is to inform many people at once. Which alternative does the media-choice table give for the same purpose?", "options": ["SNS ads, listed for the same purpose", "Email sent to each existing customer", "Direct messages sent to each follower", "A website, which can be updated at any time"]}, {"type": "mcq", "round": 0, "ids": ["Q11"], "q": "Which of the following is NOT an appropriate characteristic of websites?", "options": ["Two-way interaction is possible through forms on it", "Information on it can be updated at any time", "Information reaches users even when they never open the site", "Text, images and video can be combined on one page"]}, {"type": "mcq", "round": 0, "ids": ["Q12"], "q": "In a campaign, an advert leads the audience to a medium that shows the details, and that medium then encourages them to spread the information among their contacts. Which path does the audience follow?", "options": ["Website, then TV commercial, then SNS", "SNS, then TV commercial, then website", "TV commercial, then SNS, then website", "TV commercial, then website, then SNS"]}, {"type": "mcq", "round": 0, "ids": ["Q13"], "q": "A team must announce a new service. Before it names any medium, what does the lesson say it should decide first?", "options": ["Which medium the team itself uses most every day", "How many types of information each medium conveys", "The purpose of the message and the target audience", "Which medium is the newest and the most popular"]}, {"type": "mcq", "round": 0, "ids": ["Q14"], "q": "Which feature of television lets it tell a whole country about an emergency in the same minute?", "options": ["It reaches many people simultaneously", "It can be read without an Internet connection", "It lets its viewers post and share information", "It can be updated at any time by its viewers"]}, {"type": "mcq", "round": 0, "ids": ["Q15"], "q": "\"Users can respond and share\" is the meaning of which term?", "options": ["Word of mouth", "Two-way", "One-way", "Combining media"]}, {"type": "tf", "round": 1, "ids": ["Q16"], "q": "In the media comparison table, a newspaper conveys text and images, while a website conveys text, images, video and audio."}, {"type": "tf", "round": 1, "ids": ["Q17"], "q": "In the media comparison table, television and radio agree in the information they convey but differ in the direction of communication."}, {"type": "tf", "round": 1, "ids": ["Q18"], "q": "One strength of websites is that they can be used with just a browser, so no dedicated app has to be installed."}, {"type": "tf", "round": 1, "ids": ["Q19"], "q": "The reason given for choosing a website to provide detailed information is that there is no limit on information volume and it can be viewed at any time."}, {"type": "tf", "round": 1, "ids": ["Q20"], "q": "The media comparison table says that television appeals only to hearing."}, {"type": "tf", "round": 1, "ids": ["Q21"], "q": "An organization wants as many people as possible to hear some news at once, and then to read its full details at any time. Television alone is enough, because it reaches many people simultaneously."}, {"type": "tf", "round": 1, "ids": ["Q22"], "q": "If an organization posts urgent news only on its website and uses no other channel, people who do not visit the site may never see it."}, {"type": "tf", "round": 1, "ids": ["Q23"], "q": "The media-choice table gives email and direct messages for the purpose \"inform many people at once\"."}, {"type": "tf", "round": 1, "ids": ["Q24"], "q": "Information should always be spread through one medium only."}, {"type": "tf", "round": 1, "ids": ["Q25"], "q": "A newspaper reader cannot send a reply through the newspaper itself, because a newspaper is one-way."}, {"type": "match", "round": 2, "ids": ["Q26", "Q27", "Q28", "Q29", "Q30"], "note": "Give every situation the medium that suits it best. An answer can be used more than once.", "choices": ["TV", "Website", "SNS", "Email"], "rows": ["Keep the full specifications of a new product, and how to use it, available at any time.", "Have users spread information about a new product by word of mouth.", "Deliver a video of a new product to many people at once.", "Send campaign information directly to existing customers.", "Put the full rules of a competition where entrants can read them again whenever they need."], "reuse": false}, {"type": "match", "round": 2, "ids": ["Q31", "Q32", "Q33", "Q34", "Q35"], "note": "Each line is something that happens to a school's website. Is it a strength of websites or a constraint? An answer can be used more than once.", "choices": ["Strength", "Constraint"], "rows": ["A video lesson, its written notes and its diagrams sit together on one page.", "A student abroad opens the page as easily as a student in the next street.", "The page opens at once on the office computer but very slowly on a weak mobile network.", "A family with no connection at home cannot open the page at all.", "The exam timetable on the page is changed the same afternoon the date moves."], "reuse": false}, {"type": "order", "round": 3, "ids": ["Q36", "Q37", "Q38", "Q39", "Q40"], "note": "A university opens applications for a new programme. Put the steps of its campaign in order.", "top": "First", "bottom": "Last", "items": ["Applicants send their applications through a form on the website", "The university decides its purpose and its audience: young people who might apply", "Each applicant receives their own result by email", "A TV commercial tells many young people about the programme at once", "The commercial directs viewers to the website, which holds the full conditions"]}, {"type": "order", "round": 3, "ids": ["Q41", "Q42", "Q43", "Q44", "Q45"], "note": "A public library asks you which media it should use to announce a free reading programme. Put the steps of your investigation in order.", "top": "First", "bottom": "Last", "items": ["Record the answers in a table and find the most common channel", "Recommend a media plan, saying which media and in what roles, with two reasons", "Survey ten people about where they actually notice local announcements", "Compare plans in pairs and agree on the best medium for families who may not be online", "For each group, note one benefit and one drawback of a website as the main channel"]}, {"type": "fill", "round": 4, "ids": ["Q46", "Q47", "Q48", "Q49", "Q50"], "note": "Five lines from the lesson's own summary. Each answer in the bank is used once.", "bank": ["one-way", "paper", "seek", "fastest", "combined"], "rows": [{"before": "TV reaches many people at once but is", "after": ", so viewers cannot reply through it."}, {"before": "A newspaper lasts on", "after": "and can be read without the Internet."}, {"before": "A website only reaches the people who", "after": "it."}, {"before": "SNS spreads information the", "after": "of all, and it is two-way."}, {"before": "In practice, several media are", "after": "so that each does what it does best."}]}, {"type": "fill", "round": 4, "ids": ["Q51", "Q52", "Q53", "Q54", "Q55"], "note": "Five reasons and features from the lesson's two tables. Each answer in the bank is used once.", "bank": ["reach", "individually", "voluntarily", "comments", "network"], "rows": [{"before": "The reason the media-choice table gives for TV is wide", "after": "."}, {"before": "Email and direct messages are chosen because they can be delivered", "after": "."}, {"before": "SNS is chosen for word of mouth because users", "after": "share and spread information."}, {"before": "On a website, two-way interaction is possible through forms,", "after": ", and so on."}, {"before": "A website's display and loading speed may differ depending on the user's device and", "after": "environment."}]}, {"type": "essay", "round": 5, "ids": ["E1"], "q": "Compare a newspaper with a website in terms of the types of media they carry, interaction, and the ability to update information.", "marks": 4, "refer": ["the types of information each one carries", "whether each one allows interaction", "whether each one can be updated"]}, {"type": "essay", "round": 5, "ids": ["E2"], "q": "A hospital wants to inform patients about new opening hours and let them ask questions. Name one medium for reaching many people quickly and one that allows two-way interaction, and say why each one fits.", "marks": 4, "refer": ["a medium for reaching many people quickly, and why it fits", "a medium that allows two-way interaction, and why it fits"]}, {"type": "essay", "round": 5, "ids": ["E3"], "q": "Someone says: \"A website is the best medium for everything, because it combines text, images, audio and video.\" Evaluate this statement.", "marks": 4, "refer": ["what a website really does well", "its constraints, and a purpose another medium serves better"]}, {"type": "essay", "round": 5, "ids": ["E4"], "q": "Discuss the challenges an organization faces when it tries to reach an audience with no Internet access at home. Suggest suitable alternative media.", "marks": 4, "refer": ["why a website alone fails this audience", "two alternative media, and why each one reaches them"]}], "rounds": [{"era": "On air", "tag": "Air", "eraName": "Five media, side by side", "title": "Quick picks", "how": "Choose one answer, then tap Check. Once checked, it is locked in."}, {"era": "On paper", "tag": "Print", "eraName": "The sentences that cost marks", "title": "○ or ×", "how": "Is the statement true (○) or false (×)?"}, {"era": "Online", "tag": "Web", "eraName": "Every job to its medium", "title": "Match it", "how": "Give every row its answer, then check the whole set. An answer can be used more than once."}, {"era": "The plan", "tag": "Plan", "eraName": "A campaign, then an investigation", "title": "Put it in order", "how": "Move each card up or down until the order is right, then check."}, {"era": "The words", "tag": "Words", "eraName": "The terms the exam uses", "title": "Fill the gap", "how": "Type the missing word, or tap one from the word bank."}, {"era": "Your verdict", "tag": "You", "eraName": "Your own judgment", "title": "Explain it", "how": "Write full answers in English, like in the exam, in your own words and without any AI help. El Bashmohandes marks these."}], "minutes": 50, "arTime": "ساعة إلا عشرة", "kicker": "Homework 16 · Programming and AI", "h1": ["The ", "right ", "medium"], "lead": "Six rounds on choosing how to send a message: what television, radio, a newspaper, a website and SNS each do well, where a website falls short, and how to pick and combine media for a purpose and an audience. Answer, check, and see which level you reach."};
+const KEYBLOB = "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";
+/* ===== Part A: data, state, scoring ===== */
+const ROUNDS = (typeof HW !== "undefined" && HW.rounds) ? HW.rounds : [
+  { era: "1940s–60s", tag: "40s", eraName: "Birth of the computer", title: "Quick picks", how: "Choose one answer, then tap Check. Once checked, it is locked in." },
+  { era: "1970s–80s", tag: "70s", eraName: "Personal computers", title: "○ or ×", how: "Is the statement true (○) or false (×)?" },
+  { era: "1990s", tag: "90s", eraName: "The Internet", title: "Match it", how: "Give every situation its answer, then check the whole set." },
+  { era: "2000s", tag: "00s", eraName: "Smartphones", title: "Put it in order", how: "Move each card up or down until the order is right, then check." },
+  { era: "2010s", tag: "10s", eraName: "The cloud", title: "Fill the gap", how: "Type the missing word, or tap one from the word bank." },
+  { era: "Now", tag: "Now", eraName: "Generative AI", title: "Explain it", how: "Write full answers in English, like in the exam, in your own words and without any AI help. El Bashmohandes marks these." }
+];
+const TYPE_LABEL = { mcq: "Quick pick", tf: "True or false", match: "Match it", order: "In order", fill: "Fill the gap", essay: "Explain it" };
+
+const $ = (s, r) => (r || document).querySelector(s);
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else if (k === "svg") n.innerHTML = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat(Infinity)) if (c !== null && c !== undefined && c !== false) n.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return n;
+}
+const ICON = {
+  check: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  cross: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  half: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg>',
+  grid: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>',
+  bolt: '<svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2L4 14h6.5L9.5 22 20 9.5h-6.8z"/></svg>',
+  up: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>',
+  down: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  send: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11.5L21 3l-6.5 18-3.5-7.5z"/><path d="M11 13.5L21 3"/></svg>',
+  arrow: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  back: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
+};
+
+/* answer key, scrambled so it is not readable in the page source */
+const KEY = (function () {
+  const raw = atob(KEYBLOB), pass = HW.salt, bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i) ^ pass.charCodeAt(i % pass.length);
+  return JSON.parse(new TextDecoder().decode(bytes));
+})();
+
+const SCREENS = HW.screens;
+const AUTO_TOTAL = SCREENS.filter((s) => s.type !== "essay").reduce((a, s) => a + s.ids.length, 0);
+const ESSAY_MARKS = SCREENS.filter((s) => s.type === "essay").reduce((a, s) => a + s.marks, 0);
+
+/* ---------- state, kept on this device ---------- */
+const STORE = "hw-" + HW.id + "-v2";
+function fresh() {
+  return { name: "", view: "start", answers: {}, ticks: {}, checked: {}, visited: {}, streak: 0, best: 0,
+           startedAt: null, sent: null, submissionId: null };
+}
+let S = fresh();
+try { const raw = localStorage.getItem(STORE); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
+function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
+
+/* ---------- is this browser actually keeping anything? ----------
+   A private tab on an iPhone throws the answers away the moment the tab closes, and Safari clears a site it
+   has not seen for a week. The page cannot stop either one, so it checks that writing works, asks to keep the
+   storage, and lets the student carry a copy of their own. */
+const STORE_OK = (function () {
+  try {
+    const probe = STORE + "-probe";
+    localStorage.setItem(probe, "1");
+    const ok = localStorage.getItem(probe) === "1";
+    localStorage.removeItem(probe);
+    return ok;
+  } catch (e) { return false; }
+})();
+function answeredCount() { return SCREENS.reduce((a, s, i) => a + (hasAnswer(i) ? 1 : 0), 0); }
+
+/* A copy the student keeps in their own Files, which nothing on the phone clears. */
+function backupBlob() {
+  return new Blob([JSON.stringify({ app: "homework", hw: HW.id, name: S.name, savedAt: new Date().toISOString(),
+                                    answered: answeredCount(), state: S }, null, 1)], { type: "application/json" });
+}
+function saveBackup() {
+  const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
+  const url = URL.createObjectURL(backupBlob());
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = (HW.id + "-" + (S.name || "answers") + "-" + stamp + ".json").replace(/\s+/g, "-");
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+function readBackup(file) {
+  return new Promise((resolve) => {
+    const r = new FileReader();
+    r.onerror = () => resolve(null);
+    r.onload = () => {
+      try {
+        const d = JSON.parse(String(r.result));
+        resolve(d && d.state && d.hw === HW.id ? d : null);
+      } catch (e) { resolve(null); }
+    };
+    r.readAsText(file);
+  });
+}
+
+/* ---------- scoring ---------- */
+function norm(s) {
+  return String(s || "").toLowerCase().replace(/[‘’`´]/g, "'").replace(/[^a-z0-9.,'\/ ]/g, " ")
+    .replace(/\s+/g, " ").trim().replace(/[.,]+$/, "").trim();
+}
+function orderOf(i) {
+  const s = SCREENS[i];
+  const cur = S.answers["order-" + i];
+  return Array.isArray(cur) && cur.length === s.items.length ? cur : s.items.map((_, k) => k);
+}
+/* one entry per point: {id, ok, given, correct} */
+function itemResults(i) {
+  const s = SCREENS[i], k = KEY.screens[i], A = S.answers;
+  if (s.type === "mcq") {
+    const v = A[s.ids[0]];
+    return [{ id: s.ids[0], ok: v === k.answer, given: typeof v === "number" ? "ABCD"[v] + ". " + s.options[v] : "no answer", correct: "ABCD"[k.answer] + ". " + s.options[k.answer] }];
+  }
+  if (s.type === "tf") {
+    const v = A[s.ids[0]];
+    const t = (b) => (b ? "True" : "False");
+    return [{ id: s.ids[0], ok: v === k.answer, given: typeof v === "boolean" ? t(v) : "no answer", correct: t(k.answer) }];
+  }
+  if (s.type === "match") return s.ids.map((id, r) => {
+    const v = A[id];
+    return { id, ok: v === k.answers[r], given: typeof v === "number" ? s.choices[v] : "no answer", correct: s.choices[k.answers[r]] };
+  });
+  if (s.type === "order") {
+    const cur = orderOf(i);
+    return s.ids.map((id, p) => ({ id, ok: cur[p] === k.correct[p], given: s.items[cur[p]], correct: s.items[k.correct[p]] }));
+  }
+  if (s.type === "fill") return s.ids.map((id, r) => {
+    const v = String(A[id] || "").trim();
+    return { id, ok: k.accept[r].map(norm).includes(norm(v)), given: v || "no answer", correct: k.show[r] };
+  });
+  return [];
+}
+function screenScore(i) { const r = itemResults(i); return { got: r.filter((x) => x.ok).length, of: r.length }; }
+function hasAnswer(i) {
+  const s = SCREENS[i], A = S.answers;
+  if (s.type === "mcq" || s.type === "tf") return A[s.ids[0]] !== undefined;
+  if (s.type === "order") return !!S.visited[i];
+  if (s.type === "essay") return String(A[s.ids[0]] || "").trim().length > 0;
+  return s.ids.some((id) => A[id] !== undefined && String(A[id]).trim() !== "");
+}
+function screenState(i) {
+  const s = SCREENS[i];
+  if (s.type === "essay") return hasAnswer(i) ? "essay" : "";
+  if (S.checked[i]) { const sc = screenScore(i); return sc.got === sc.of ? "good" : sc.got === 0 ? "bad" : "part"; }
+  return hasAnswer(i) ? "seen" : "";
+}
+function totals() {
+  let got = 0;
+  const rounds = ROUNDS.map((r, ri) => ({ title: r.title, got: 0, of: 0 }));
+  SCREENS.forEach((s, i) => {
+    if (s.type === "essay") return;
+    const sc = screenScore(i);
+    rounds[s.round].of += sc.of;
+    if (S.checked[i]) { rounds[s.round].got += sc.got; got += sc.got; }
+  });
+  return { got, of: AUTO_TOTAL, rounds: rounds.filter((r) => r.of > 0) };
+}
+function checkedCorrect() {
+  let n = 0;
+  SCREENS.forEach((s, i) => { if (S.checked[i] && s.type !== "essay") n += screenScore(i).got; });
+  return n;
+}
+
+/* ---------- HUD ---------- */
+function currentRound() {
+  if (S.view.startsWith("round:")) return Number(S.view.slice(6));
+  if (S.view.startsWith("q:")) return SCREENS[Number(S.view.slice(2))].round;
+  if (S.view === "finish" || S.view === "result") return ROUNDS.length;
+  return -1;
+}
+function renderHud() {
+  const hud = $("#hud");
+  hud.hidden = S.view === "start";
+  if (hud.hidden) return;
+  const cr = currentRound();
+  $("#tl").replaceChildren(
+    el("div", { class: "tl-track" }, el("div", { class: "tl-fill", style: "width:" + Math.max(0, Math.min(100, (cr / (ROUNDS.length - 1)) * 100)) + "%" })),
+    ...ROUNDS.map((r, ri) => el("button", {
+      class: "era" + (ri < cr ? " done" : ri === cr ? " now" : ""), type: "button", title: r.era + ": " + r.title,
+      "aria-label": "Round " + (ri + 1) + ", " + r.title, onclick: () => go("round:" + ri)
+    }, el("span", { class: "dot" }), el("span", { class: "lab", text: r.tag }))));
+  $("#statOk").replaceChildren(el("span", { svg: ICON.check }), String(checkedCorrect()));
+  const st = $("#statStreak");
+  st.replaceChildren(el("span", { svg: ICON.bolt }), String(S.streak));
+  st.classList.toggle("hot", S.streak >= 3);
+  st.title = "Streak: " + S.streak + " in a row (best " + S.best + ")";
+}
+
+/* ===== Part B: views ===== */
+let lastBlank = null;
+let justChecked = -1;
+
+function roundScreens(r) { return SCREENS.map((s, i) => i).filter((i) => SCREENS[i].round === r); }
+function idLabel(s) { return s.ids.length === 1 ? s.ids[0] : s.ids[0] + "–" + s.ids[s.ids.length - 1]; }
+function locked(i) { return !!S.sent || (!!S.checked[i] && SCREENS[i].type !== "essay"); }
+function countWords(t) { t = String(t || "").trim(); return t ? t.split(/\s+/).length : 0; }
+
+/* ---------- start ---------- */
+function roundCount(r) {
+  const ids = roundScreens(r);
+  const s0 = SCREENS[ids[0]];
+  if (s0.type === "essay") return ids.length + " essays";
+  if (s0.type === "mcq" || s0.type === "tf") return ids.length + " questions";
+  return ids.length + (ids.length === 1 ? " set · " : " sets · ") + ids.reduce((a, i) => a + SCREENS[i].ids.length, 0) + " pts";
+}
+function viewStart() {
+  const canvas = el("canvas", { class: "net", "aria-hidden": "true" });
+  const input = el("input", { class: "name", id: "studentName", type: "text", autocomplete: "name", maxlength: "60", placeholder: "e.g. Ahmed" });
+  input.value = S.name;
+  const err = el("p", { class: "err", hidden: true, text: "Write your full name first, so El Bashmohandes knows whose homework this is." });
+  const startBtn = el("button", { class: "btn primary wide", type: "button", onclick: () => begin() },
+                      "Start the journey", el("span", { svg: ICON.arrow }));
+  const begin = () => {
+    const nm = input.value.trim();
+    if (nm.length < 2) { err.hidden = false; input.focus(); return; }
+    S.name = nm; S.startedAt = S.startedAt || new Date().toISOString();
+    if (!S.submissionId) S.submissionId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    go("round:0");
+  };
+
+  /* Opening a copy the student saved on their own phone. */
+  const fileMsg = el("p", { class: "err", hidden: true });
+  const pick = el("input", { type: "file", accept: "application/json,.json", hidden: true });
+  pick.addEventListener("change", async () => {
+    const f = pick.files && pick.files[0];
+    pick.value = "";
+    if (!f) return;
+    const d = await readBackup(f);
+    if (!d) {
+      fileMsg.hidden = false;
+      fileMsg.textContent = "That file is not a copy of this homework. Look for one ending in .json.";
+      return;
+    }
+    S = Object.assign(fresh(), d.state);
+    if (!S.name) S.name = input.value.trim();
+    save();
+    go(S.sent ? "result" : (S.view && S.view !== "start" ? S.view : "round:0"));
+  });
+  const openCopy = el("button", { class: "linkbtn", type: "button", style: "color:var(--muted);font-weight:400",
+                                  text: "Lost your answers? Open a copy you saved", onclick: () => pick.click() });
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") begin(); });
+  const node = el("div", { class: "view" },
+    el("section", { class: "hero" },
+      canvas,
+      el("div", { class: "hero-body" },
+        el("p", { class: "kicker", text: HW.kicker || "Homework 1 · Programming and AI" }),
+        el("h1", null, (HW.h1 || [])[0] || "From ENIAC ", el("br"), (HW.h1 || [])[1] || "to ",
+           el("span", { class: "grad", text: (HW.h1 || [])[2] || "ChatGPT" })),
+        el("p", { class: "lead", text: HW.lead || "Six rounds, one journey through the history of computing. Answer, check, build a streak, and see which level you reach." }),
+        el("div", { class: "rounds" }, ROUNDS.map((r, ri) => el("div", { class: "rcard" },
+          el("span", { class: "yr", text: "Round " + (ri + 1) + " · " + r.tag }),
+          el("span", { class: "nm", text: r.title }),
+          el("span", { class: "ct", text: roundCount(ri) })))))),
+    el("section", { class: "join" },
+      el("label", { for: "studentName", text: "Your full name" }),
+      input, err, startBtn,
+      STORE_OK ? null : el("p", { class: "err" }, "This browser is not saving anything you type. If this tab is Private, close it and open the link in a normal tab, or everything you write will be lost."),
+      STORE_OK ? null : el("p", { class: "err ar", dir: "rtl", lang: "ar" }, "المتصفح ده مش بيحفظ حاجة. لو التبويب خاص (Private) اقفله وافتح اللينك في تبويب عادي، وإلا كل اللي هتكتبه هيضيع."),
+      el("p", { class: "note", text: "About " + (HW.minutes || 75) + " minutes. Your answers save on this phone as you go, so you can close the page and come back. When you finish, one tap sends everything to El Bashmohandes." }),
+      el("p", { class: "note", text: "Two things erase them: a Private tab, and clearing your browser data. Use a normal tab. If you are stopping for more than a few days, open the question map and save a copy to your phone." }),
+      el("p", { class: "note ar", dir: "rtl", lang: "ar", text: "حوالي " + (HW.arTime || "ساعة وربع") + ". إجاباتك بتتحفظ على الموبايل أول بأول، تقدر تقفل وترجع تكمّل. وفي الآخر بضغطة واحدة كل إجاباتك توصل للباشمهندس." }),
+      el("p", { class: "note ar", dir: "rtl", lang: "ar", text: "حاجتين بس بيمسحوا إجاباتك: التبويب الخاص (Private)، ومسح بيانات المتصفح. استخدم تبويب عادي، ولو هتسيب الواجب كام يوم افتح خريطة الأسئلة واحفظ نسخة على الموبايل." }),
+      openCopy, pick, fileMsg));
+  requestAnimationFrame(() => startNet(canvas));
+  return { node, actions: null };
+}
+
+/* animated neural network: the knowledge is in the lines */
+function startNet(c) {
+  const ctx = c.getContext("2d"); if (!ctx) return;
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, nodes, edges, pulses = [];
+  const layers = [3, 5, 6, 4, 2];
+  function build() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    nodes = []; edges = [];
+    layers.forEach((n, li) => {
+      const x = W * (0.1 + 0.8 * li / (layers.length - 1));
+      for (let k = 0; k < n; k++) nodes.push({ x, y: H * 0.14 + (H * 0.6) * ((k + 0.5) / n), li, glow: 0 });
+    });
+    nodes.forEach((a) => nodes.forEach((b) => { if (b.li === a.li + 1) edges.push({ a, b, w: Math.pow(Math.random(), 2.2) }); }));
+  }
+  build();
+  let t0 = performance.now(), last = 0;
+  function frame(t) {
+    if (!c.isConnected) return;
+    if (c.clientWidth !== W) build();
+    const dt = Math.min(50, t - (last || t)); last = t;
+    ctx.clearRect(0, 0, W, H);
+    edges.forEach((e) => {
+      ctx.strokeStyle = "rgba(143,243,226," + (0.05 + e.w * 0.35) + ")";
+      ctx.lineWidth = 0.6 + e.w * 3.2;
+      ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); ctx.stroke();
+    });
+    if (!reduce && Math.random() < 0.22) {
+      const starts = edges.filter((e) => e.a.li === 0 || Math.random() < 0.08);
+      const e = starts[Math.floor(Math.random() * starts.length)];
+      if (e && e.w > 0.25) pulses.push({ e, p: 0 });
+    }
+    pulses = pulses.filter((p) => {
+      p.p += dt / (700 - p.e.w * 300);
+      if (p.p >= 1) {
+        p.e.b.glow = 1;
+        const nxt = edges.filter((x) => x.a === p.e.b && x.w > 0.3);
+        if (nxt.length && Math.random() < 0.8) pulses.push({ e: nxt[Math.floor(Math.random() * nxt.length)], p: 0 });
+        return false;
+      }
+      const x = p.e.a.x + (p.e.b.x - p.e.a.x) * p.p, y = p.e.a.y + (p.e.b.y - p.e.a.y) * p.p;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 9);
+      g.addColorStop(0, "rgba(255,210,122,.95)"); g.addColorStop(1, "rgba(255,176,32,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2); ctx.fill();
+      return true;
+    });
+    nodes.forEach((n) => {
+      n.glow = Math.max(0, n.glow - dt / 600);
+      ctx.fillStyle = "#060B20"; ctx.strokeStyle = n.glow > 0 ? "rgba(255,176,32," + (0.5 + n.glow / 2) + ")" : "rgba(39,225,193,.85)";
+      ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(n.x, n.y, 6 + n.glow * 2.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    });
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- round intro ---------- */
+function viewRound(r) {
+  const R = ROUNDS[r];
+  const first = roundScreens(r)[0];
+  const node = el("div", { class: "view" },
+    el("section", { class: "round" },
+      el("div", { class: "rings", "aria-hidden": "true" }, el("span"), el("span"), el("span")),
+      el("p", { class: "kicker", text: "Round " + (r + 1) + " of " + ROUNDS.length }),
+      el("p", { class: "decade grad", text: R.era }),
+      el("p", { class: "era-name", text: R.eraName }),
+      el("h2", { text: R.title }),
+      el("p", { class: "how", text: R.how }),
+      el("p", { class: "count", text: roundCount(r) })));
+  const actions = [
+    r > 0 ? el("button", { class: "btn ghost", type: "button", "aria-label": "Back", onclick: () => go("q:" + (first - 1)), svg: ICON.back }) : null,
+    el("button", { class: "btn primary", type: "button", onclick: () => go("q:" + first) }, S.checked[first] || S.sent ? "Open round" : "Let's go", el("span", { svg: ICON.arrow }))
+  ];
+  return { node, actions };
+}
+
+/* ---------- question screens ---------- */
+function viewScreen(i) {
+  const s = SCREENS[i], lock = locked(i), rs = roundScreens(s.round);
+  S.visited[i] = true;
+  const checkBtn = el("button", { class: "btn primary", type: "button", id: "checkBtn" });
+  const refreshCheck = () => { if (!lock && s.type !== "essay") checkBtn.disabled = !readyToCheck(i); };
+
+  let body, stem = s.type === "mcq" || s.type === "tf" || s.type === "essay" ? s.q : s.note;
+  if (s.type === "mcq") body = bodyChoice(i, s.options.map((o, k) => ({ v: k, key: "ABCD"[k], label: o })), lock, refreshCheck, false);
+  else if (s.type === "tf") body = bodyChoice(i, [{ v: true, glyph: "○", label: "True" }, { v: false, glyph: "×", label: "False" }], lock, refreshCheck, true);
+  else if (s.type === "match") body = bodyMatch(i, lock, refreshCheck);
+  else if (s.type === "order") body = bodyOrder(i, lock);
+  else if (s.type === "fill") body = bodyFill(i, lock, refreshCheck);
+  else body = bodyEssay(i);
+
+  const node = el("div", { class: "view" + (justChecked === i ? " still" : "") },
+    el("div", { class: "meta" },
+      el("span", { class: "chip-type" + (s.type === "essay" ? " essay" : ""), text: TYPE_LABEL[s.type] }),
+      el("span", { class: "qnum", text: idLabel(s) }),
+      s.type === "essay" ? el("span", { class: "marks", text: "[" + s.marks + " marks]" }) : null,
+      el("span", { class: "qpos", text: "Round " + (s.round + 1) + " · " + (rs.indexOf(i) + 1) + " / " + rs.length })),
+    el("h2", { class: "stem", id: "stem", text: stem }),
+    body,
+    S.checked[i] && s.type !== "essay" ? feedback(i) : null);
+
+  const back = i > 0 ? el("button", { class: "btn ghost", type: "button", "aria-label": "Previous", onclick: () => go(SCREENS[i - 1].round !== s.round && !S.sent ? "round:" + s.round : "q:" + (i - 1)), svg: ICON.back }) : null;
+  const next = () => {
+    if (i + 1 >= SCREENS.length) return go(S.sent ? "result" : "finish");
+    const nr = SCREENS[i + 1].round;
+    go(nr !== s.round && !S.sent ? "round:" + nr : "q:" + (i + 1));
+  };
+  let main;
+  if (lock || s.type === "essay") {
+    main = el("button", { class: "btn " + (s.type === "essay" && !S.sent ? "amber" : "primary"), type: "button", onclick: () => { saveNow(); next(); } },
+      s.type === "essay" && !S.sent ? "Save and continue" : i + 1 >= SCREENS.length ? (S.sent ? "Back to my result" : "Finish") : "Next", el("span", { svg: ICON.arrow }));
+  } else {
+    checkBtn.append("Check", el("span", { svg: ICON.check }));
+    checkBtn.addEventListener("click", () => doCheck(i));
+    refreshCheck();
+    main = checkBtn;
+  }
+  return { node, actions: [back, main] };
+}
+
+function readyToCheck(i) {
+  const s = SCREENS[i], A = S.answers;
+  if (s.type === "mcq" || s.type === "tf") return A[s.ids[0]] !== undefined;
+  if (s.type === "match") return s.ids.every((id) => typeof A[id] === "number");
+  if (s.type === "fill") return s.ids.every((id) => String(A[id] || "").trim() !== "");
+  return true;
+}
+
+function doCheck(i) {
+  S.checked[i] = true;
+  const sc = screenScore(i);
+  if (sc.got === sc.of) { S.streak++; S.best = Math.max(S.best, S.streak); } else S.streak = 0;
+  justChecked = i;
+  save(); render(false);
+  const fb = $(".fb");
+  if (fb) fb.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+  justChecked = -1;
+}
+
+function bodyChoice(i, opts, lock, refresh, isTf) {
+  const s = SCREENS[i], id = s.ids[0], k = KEY.screens[i], chosen = S.answers[id];
+  const wrap = el("div", { class: isTf ? "body tf" : "body", role: "radiogroup", "aria-labelledby": "stem" });
+  opts.forEach((o) => {
+    let cls = "opt";
+    if (S.checked[i]) {
+      if (o.v === k.answer) cls += " right" + (justChecked === i && chosen === o.v ? " pop" : "");
+      else if (o.v === chosen) cls += justChecked === i ? " wrong" : " wrong still";
+      else cls += " dim";
+    }
+    const b = el("button", { class: cls, type: "button", role: "radio", "aria-checked": chosen === o.v ? "true" : "false", disabled: lock,
+      onclick: () => {
+        if (locked(i)) return;
+        S.answers[id] = o.v; save();
+        wrap.querySelectorAll(".opt").forEach((x) => x.setAttribute("aria-checked", x === b ? "true" : "false"));
+        refresh();
+      } },
+      isTf ? [el("span", { class: "glyph", "aria-hidden": "true", text: o.glyph }), el("span", { class: "word", text: o.label })]
+           : [el("span", { class: "key", text: o.key }), el("span", { text: o.label })]);
+    wrap.append(b);
+  });
+  return wrap;
+}
+
+function bodyMatch(i, lock, refresh) {
+  const s = SCREENS[i], k = KEY.screens[i];
+  return el("div", { class: "body" }, s.rows.map((text, r) => {
+    const id = s.ids[r], chosen = S.answers[id];
+    let rowCls = "mrow";
+    if (S.checked[i]) rowCls += chosen === k.answers[r] ? " good" : " bad";
+    const picks = el("div", { class: "picks", role: "radiogroup", "aria-label": id });
+    s.choices.forEach((c, ci) => {
+      let cls = "pick";
+      if (S.checked[i]) cls += ci === k.answers[r] ? " right" : ci === chosen ? " wrong" : " dim";
+      const b = el("button", { class: cls, type: "button", role: "radio", "aria-checked": chosen === ci ? "true" : "false", disabled: lock, text: c,
+        onclick: () => {
+          if (locked(i)) return;
+          S.answers[id] = ci; save();
+          picks.querySelectorAll(".pick").forEach((x) => x.setAttribute("aria-checked", x === b ? "true" : "false"));
+          refresh();
+        } });
+      picks.append(b);
+    });
+    return el("div", { class: rowCls }, el("div", { class: "mt" }, el("span", { class: "n", text: id }), el("span", { text: text })), picks);
+  }));
+}
+
+function bodyOrder(i, lock) {
+  const s = SCREENS[i], k = KEY.screens[i];
+  const wrap = el("div", { class: "body" });
+  const draw = (moved) => {
+    const cur = orderOf(i);
+    wrap.replaceChildren(
+      el("p", { class: "ends" }, el("span", { svg: ICON.up }), s.top),
+      ...cur.map((item, p) => {
+        let cls = "orow" + (moved === p ? " moved" : "");
+        const ok = cur[p] === k.correct[p];
+        if (S.checked[i]) cls += ok ? " good" : " bad";
+        const move = (d) => {
+          if (locked(i)) return;
+          const arr = orderOf(i).slice(); const q = p + d;
+          [arr[p], arr[q]] = [arr[q], arr[p]];
+          S.answers["order-" + i] = arr; S.visited[i] = true; save(); draw(q);
+        };
+        return el("div", { class: cls },
+          el("span", { class: "pos", text: String(p + 1) }),
+          el("span", { class: "ot" }, s.items[item],
+            S.checked[i] && !ok ? el("span", { class: "fix", text: " → should be: " + s.items[k.correct[p]] }) : null),
+          lock ? null : el("span", { class: "mv" },
+            el("button", { type: "button", "aria-label": "Move " + s.items[item] + " up", disabled: p === 0, onclick: () => move(-1), svg: ICON.up }),
+            el("button", { type: "button", "aria-label": "Move " + s.items[item] + " down", disabled: p === cur.length - 1, onclick: () => move(1), svg: ICON.down })));
+      }),
+      el("p", { class: "ends" }, el("span", { svg: ICON.down }), s.bottom));
+  };
+  draw(-1);
+  return wrap;
+}
+
+function bodyFill(i, lock, refresh) {
+  const s = SCREENS[i], k = KEY.screens[i];
+  const inputs = [];
+  const chips = [];
+  const markUsed = () => chips.forEach((c) => c.classList.toggle("used", inputs.some((inp) => norm(inp.value) === norm(c.textContent))));
+  const bank = el("div", { class: "bank" }, el("p", { class: "kicker", text: "Word bank" }),
+    el("div", { class: "picks" }, s.bank.map((w) => {
+      const c = el("button", { class: "pick", type: "button", disabled: lock, text: w, onclick: () => {
+        if (locked(i)) return;
+        let target = lastBlank && inputs.includes(lastBlank) && !lastBlank.value.trim() ? lastBlank : inputs.find((x) => !x.value.trim()) || lastBlank || inputs[0];
+        target.value = w; S.answers[target.dataset.id] = w; save();
+        const nextEmpty = inputs.find((x) => !x.value.trim());
+        lastBlank = nextEmpty || null;
+        markUsed(); refresh();
+      } });
+      chips.push(c); return c;
+    })));
+  const rows = s.rows.map((row, r) => {
+    const id = s.ids[r];
+    const inp = el("input", { class: "blank", type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false", "data-id": id, readonly: lock, "aria-label": id + " blank" });
+    inp.value = S.answers[id] || "";
+    const ok = S.checked[i] && k.accept[r].map(norm).includes(norm(inp.value));
+    if (S.checked[i]) inp.classList.add(ok ? "right" : "wrong");
+    inp.addEventListener("focus", () => { lastBlank = inp; });
+    inp.addEventListener("input", () => { if (locked(i)) return; S.answers[id] = inp.value; save(); markUsed(); refresh(); });
+    inputs.push(inp);
+    return el("div", { class: "frow" }, el("span", { class: "n", text: id }),
+      el("p", { class: "s" }, row.before + " ", inp, S.checked[i] && !ok ? el("span", { class: "fix-inline", text: "→ " + k.show[r] }) : null, " " + row.after));
+  });
+  markUsed();
+  return el("div", { class: "body" }, bank, rows);
+}
+
+let essayTimer = null;
+function saveNow() { if (essayTimer) { clearTimeout(essayTimer); essayTimer = null; } save(); }
+function bodyEssay(i) {
+  const s = SCREENS[i], id = s.ids[0], k = KEY.screens[i];
+  const target = s.marks * 20;
+  const ticks = S.ticks[id] || [];
+  const ta = el("textarea", { class: "essay", id: "essay-" + id, "aria-labelledby": "stem", placeholder: "Write your answer here, in full sentences...", readonly: !!S.sent });
+  ta.value = S.answers[id] || "";
+  const fillBar = el("i");
+  const words = el("span");
+  const saved = el("span", { class: "saved" });
+  const upd = () => {
+    const n = countWords(ta.value);
+    words.textContent = n + " words";
+    fillBar.style.width = Math.min(100, (n / target) * 100) + "%";
+  };
+  ta.addEventListener("input", () => {
+    if (S.sent) return;
+    S.answers[id] = ta.value; upd(); saved.textContent = "";
+    clearTimeout(essayTimer);
+    essayTimer = setTimeout(() => { save(); saved.textContent = "Saved"; renderHud(); }, 500);
+  });
+  upd();
+  return el("div", { class: "body" },
+    el("div", { class: "refer" },
+      el("p", { class: "t", text: "In your answer, refer to:" }),
+      s.refer.map((r, ri) => {
+        const b = el("button", { class: "tick", type: "button", role: "checkbox", "aria-checked": ticks[ri] ? "true" : "false", disabled: !!S.sent,
+          onclick: () => { const t = (S.ticks[id] = S.ticks[id] || []); t[ri] = !t[ri]; b.setAttribute("aria-checked", t[ri] ? "true" : "false"); save(); } },
+          el("span", { class: "box", svg: ICON.check }), el("span", { class: "lb", text: r }));
+        return b;
+      })),
+    ta,
+    el("div", { class: "wc" }, words, el("span", { class: "bar", title: "Aim for about " + target + " words" }, fillBar), el("span", { text: "aim " + target }), saved),
+    S.sent ? el("div", { class: "model" },
+      el("p", { class: "t", text: "Example of a strong answer" }),
+      el("p", { text: k.model }),
+      el("p", { class: "h", text: "One good answer, not the only one. Compare your reasoning with it, and check you covered every point." })) : null);
+}
+
+function feedback(i) {
+  const s = SCREENS[i], k = KEY.screens[i], sc = screenScore(i);
+  const kind = sc.got === sc.of ? "good" : sc.got === 0 ? "bad" : "part";
+  const icon = kind === "good" ? ICON.check : kind === "bad" ? ICON.cross : ICON.half;
+  let head;
+  if (s.ids.length === 1) head = kind === "good" ? (S.streak >= 3 && justChecked === i ? "Correct! " + S.streak + " in a row" : "Correct!") : "Not quite";
+  else head = kind === "good" ? "All " + sc.of + " correct!" : sc.got + " of " + sc.of + " correct";
+  const parts = [el("p", { class: "hd" }, el("span", { class: "ic", svg: icon }), head)];
+  if (s.type === "mcq" || s.type === "tf") {
+    if (kind !== "good") parts.push(el("p", { class: "ans", text: "Answer: " + itemResults(i)[0].correct }));
+    parts.push(el("p", { text: k.why }), el("p", { class: "ar", dir: "rtl", lang: "ar", text: k.ar }));
+  } else if (kind !== "good") {
+    parts.push(el("p", { text: "The correct answers are marked above. Read them once more before you move on." }));
+  }
+  return el("div", { class: "fb " + kind, role: "status" }, parts);
+}
+
+/* ===== Part C: finish, send, result, map, boot ===== */
+function fmtDate(d) {
+  try { return new Date(d).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }); }
+  catch (e) { return String(d); }
+}
+function essayIdx() { return SCREENS.map((s, i) => i).filter((i) => SCREENS[i].type === "essay"); }
+
+/* ---------- finish ---------- */
+function viewFinish() {
+  if (S.sent) return viewResult();
+  const status = el("p", { class: "status", role: "status", "aria-live": "polite" });
+  const sendBtn = el("button", { class: "btn primary wide", type: "button" }, "Send to El Bashmohandes", el("span", { svg: ICON.send }));
+  sendBtn.addEventListener("click", () => doSend(sendBtn, status));
+
+  const pending = SCREENS.map((s, i) => i).filter((i) => SCREENS[i].type === "essay" ? !hasAnswer(i) : !S.checked[i]);
+  const rows = ROUNDS.map((r, ri) => {
+    const ids = roundScreens(ri);
+    const isEssay = SCREENS[ids[0]].type === "essay";
+    const done = ids.filter((i) => isEssay ? hasAnswer(i) : S.checked[i]).length;
+    const full = done === ids.length;
+    return el("div", { class: "ck" },
+      el("span", { class: "d", style: "background:" + (full ? "var(--cyan)" : done ? "var(--amber)" : "var(--line-2)") }),
+      el("span", { class: "x", text: "Round " + (ri + 1) + " · " + r.title }),
+      el("span", { class: "v", text: done + " / " + ids.length + (isEssay ? " written" : " checked") }));
+  });
+  const node = el("div", { class: "view" },
+    el("section", { class: "panel" },
+      el("p", { class: "kicker", text: "Finish line" }),
+      el("h1", { class: "big-title" }, "Ready to ", el("span", { class: "grad", text: "send?" })),
+      el("div", { class: "checklist" }, rows),
+      pending.length ? el("div", { style: "display:grid;gap:10px" },
+        el("p", { text: "Still open (" + pending.length + "). Tap one to go back to it:" }),
+        el("div", { class: "cells" }, pending.map((i) => el("button", { class: "cell " + screenState(i), type: "button", text: idLabel(SCREENS[i]).split("–")[0], onclick: () => go("q:" + i) }))),
+        el("p", { class: "note", text: "If you send now, unchecked answers are locked and marked exactly as they are, and empty essays are sent empty." }))
+        : el("p", { style: "color:var(--cyan);font-weight:700", text: "Every round is complete. Nice work." }),
+      el("p", { class: "note", text: "Sending as " + S.name + ". After sending you cannot change any answer." }),
+      el("p", { class: "note ar", dir: "rtl", lang: "ar", text: "بعد ما تبعت، إجاباتك هتتقفل ومش هتقدر تغيّر فيها حاجة." }),
+      sendBtn, status));
+  const back = el("button", { class: "btn ghost", type: "button", "aria-label": "Back to the last question", onclick: () => go("q:" + (SCREENS.length - 1)), svg: ICON.back });
+  return { node, actions: [back] };
+}
+
+function buildPayload() {
+  const now = new Date();
+  const results = [];
+  SCREENS.forEach((s, i) => { if (s.type !== "essay") itemResults(i).forEach((r) => results.push(r)); });
+  const t = totals();
+  const pct = Math.round((t.got / t.of) * 100);
+  const mistakes = results.filter((r) => !r.ok).map((r) => ({ id: r.id, lesson: KEY.lessons[r.id], given: r.given, correct: r.correct }));
+  const essays = essayIdx().map((i) => {
+    const s = SCREENS[i], id = s.ids[0], a = String(S.answers[id] || "").trim();
+    return { id, lesson: KEY.lessons[id], marks: s.marks, question: s.q, answer: a, words: countWords(a) };
+  });
+  const minutes = S.startedAt ? Math.round((now - new Date(S.startedAt)) / 60000) : "";
+  const columns = [
+    ["Submitted at", fmtDate(now)], ["Student", S.name], ["Score", t.got], ["Out of", t.of], ["Percent", pct + "%"],
+    ["Essay mark /" + ESSAY_MARKS + " (you fill)", ""], ["Mistakes", mistakes.length], ["Minutes since starting", minutes], ["Best streak", S.best]
+  ];
+  t.rounds.forEach((r) => columns.push([r.title, r.got + "/" + r.of]));
+  results.forEach((r) => columns.push([r.id + " [" + KEY.lessons[r.id] + "]", (r.ok ? "✓ " : "✗ ") + r.given + (r.ok ? "" : "  →  " + r.correct)]));
+  essays.forEach((e) => columns.push([e.id + " [" + e.lesson + "] /" + e.marks, e.answer || "(no answer)"]));
+  columns.push(["Submission ID", S.submissionId]);
+  return { homework: HW.title, sheet: HW.sheet, submissionId: S.submissionId, name: S.name, submittedAt: now.toISOString(),
+           minutes, score: t.got, outOf: t.of, percent: pct, essayMarks: ESSAY_MARKS, bestStreak: S.best,
+           rounds: t.rounds, mistakes, essays, columns };
+}
+
+async function doSend(btn, status) {
+  if (!HW.endpoint) {
+    status.className = "status bad";
+    status.textContent = "Sending is not switched on yet. Tell El Bashmohandes, and keep this page: your answers are saved.";
+    return;
+  }
+  SCREENS.forEach((s, i) => { if (s.type !== "essay") S.checked[i] = true; });
+  save();
+  const payload = JSON.stringify(buildPayload());
+  btn.disabled = true;
+  status.className = "status";
+  status.replaceChildren(el("span", { class: "spin" }), "Sending to El Bashmohandes...");
+  let confirmed = false, reached = false, refused = false;
+  try {
+    const res = await fetch(HW.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: payload, redirect: "follow" });
+    let data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (data && data.ok) { confirmed = true; reached = true; }
+    else if (data && data.ok === false) refused = true;
+    else reached = res.ok;
+  } catch (e) {
+    /* the answer could not be read (network or browser rule): send once more without reading it.
+       The receiver ignores a second copy with the same submission ID. */
+    try { await fetch(HW.endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: payload }); reached = true; }
+    catch (e2) { reached = false; }
+  }
+  if (refused) {
+    btn.disabled = false;
+    status.className = "status bad";
+    status.textContent = "Your homework reached El Bashmohandes's sheet but could not be saved. Tap Send again, and if it happens twice, tell El Bashmohandes.";
+    return;
+  }
+  if (!reached) {
+    btn.disabled = false;
+    status.className = "status bad";
+    status.textContent = "Could not send. Check your internet connection and tap Send again. Your answers are safe on this phone.";
+    return;
+  }
+  S.sent = { at: new Date().toISOString(), confirmed };
+  save();
+  go("result");
+  burst();
+}
+
+/* ---------- result ---------- */
+function levelFor(p) {
+  if (p >= 90) return ["Generative AI level", "The smallest, most specialized circle. Outstanding work."];
+  if (p >= 75) return ["Deep learning level", "Nearly at the top. Review your red questions and you are there."];
+  if (p >= 50) return ["Machine learning level", "You are learning from the data. Go over your mistakes to level up."];
+  return ["AI level", "Every model gets better with more training. Review the answers, then try the ideas again."];
+}
+function viewResult() {
+  const t = totals();
+  const pct = Math.round((t.got / t.of) * 100);
+  const [lvl, msg] = levelFor(pct);
+  const C = 2 * Math.PI * 88;
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("viewBox", "0 0 210 210");
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = '<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FF3E2"/><stop offset="1" stop-color="#27E1C1"/></linearGradient></defs>' +
+    '<circle cx="105" cy="105" r="88" fill="none" stroke="#16235A" stroke-width="16"/>' +
+    '<circle id="ringArc" cx="105" cy="105" r="88" fill="none" stroke="url(#rg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)"/>';
+  const sc = el("span", { class: "sc", text: "0" });
+  const bars = t.rounds.map((r) => {
+    const fill = el("i");
+    requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = Math.round((r.got / r.of) * 100) + "%"; }));
+    return el("div", { class: "brow" }, el("span", { text: r.title }), el("span", { class: "tr" }, fill), el("span", { class: "v", text: r.got + "/" + r.of }));
+  });
+  const node = el("div", { class: "view" },
+    el("section", { class: "panel result" },
+      el("p", { class: "kicker", style: "color:var(--cyan)" }, el("span", { svg: ICON.check }), " Sent to El Bashmohandes · " + fmtDate(S.sent.at)),
+      el("div", { class: "ring" }, svg, el("div", { class: "num" }, sc, el("span", { class: "of", text: "out of " + t.of + " · " + pct + "%" }))),
+      el("p", { class: "level", text: "You reached" }),
+      el("h1", { class: "big-title grad", text: lvl }),
+      el("p", { style: "color:var(--ice-2);max-width:26rem", text: msg }),
+      el("div", { class: "bars" }, bars,
+        el("div", { class: "brow" }, el("span", { text: "Explain it" }), el("span", { class: "note", text: "El Bashmohandes marks these" }), el("span", { class: "v", text: "/" + ESSAY_MARKS }))),
+      el("p", { class: "note", text: "Best streak: " + S.best + " in a row." }),
+      el("button", { class: "btn primary wide", type: "button", onclick: () => go("q:0") }, "Review my answers", el("span", { svg: ICON.arrow })),
+      el("p", { class: "note ar", dir: "rtl", lang: "ar", text: "إجاباتك وصلت للباشمهندس. راجع الأسئلة اللي غلطت فيها، وشوف مثال الإجابة القوية تحت كل سؤال مقالي." })));
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const a = document.getElementById("ringArc"); if (a) a.setAttribute("stroke-dashoffset", String(C * (1 - t.got / t.of)));
+    const t0 = performance.now();
+    const step = (now) => { const p = Math.min(1, (now - t0) / 1300); sc.textContent = String(Math.round(t.got * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }));
+  return { node, actions: null };
+}
+
+/* ---------- confetti ---------- */
+function burst() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = el("canvas", { id: "confetti", "aria-hidden": "true" });
+  document.body.append(c);
+  const ctx = c.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
+  const W = innerWidth, H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.scale(dpr, dpr);
+  const cols = ["#27E1C1", "#8FF3E2", "#FFB020", "#FFD27A", "#E6F0FA", "#FF6B6B"];
+  const ps = Array.from({ length: 160 }, () => ({ x: W / 2 + (Math.random() - .5) * 80, y: H * .38, vx: (Math.random() - .5) * 13, vy: -Math.random() * 15 - 4,
+    s: 5 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * cols.length)] }));
+  const t0 = performance.now();
+  (function f(now) {
+    const el2 = now - t0; ctx.clearRect(0, 0, W, H);
+    ps.forEach((p) => { p.vy += .38; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = Math.max(0, 1 - el2 / 3200); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); });
+    if (el2 < 3200) requestAnimationFrame(f); else c.remove();
+  })(t0);
+}
+
+/* ---------- question map ---------- */
+let resetArmed = false;
+function openMap() {
+  const close = () => { scrim.remove(); drawer.remove(); $("#mapBtn").focus(); };
+  const here = S.view.startsWith("q:") ? Number(S.view.slice(2)) : -1;
+  const scrim = el("div", { class: "scrim", onclick: () => close() });
+  /* A copy the student keeps themselves, for the phones that clear a website's storage on their own. */
+  const copyNote = el("p", { class: "note", text: "Keep it in your Files. If this phone ever forgets your answers, open the homework and tap “Open a copy you saved”." });
+  const copyBtn = el("button", { class: "btn ghost wide", type: "button", text: "Save a copy of my answers to this phone" });
+  copyBtn.addEventListener("click", () => { saveNow(); saveBackup(); copyBtn.textContent = "Saved. Check your Files."; });
+  const resetBtn = el("button", { class: "linkbtn", type: "button", style: "color:var(--muted);font-weight:400", text: "A different student on this phone? Start over" });
+  resetBtn.addEventListener("click", () => {
+    if (!resetArmed) { resetArmed = true; resetBtn.textContent = "Tap again to delete the answers on this phone and start over"; setTimeout(() => { resetArmed = false; resetBtn.textContent = "A different student on this phone? Start over"; }, 5000); return; }
+    resetArmed = false; try { localStorage.removeItem(STORE); } catch (e) {}
+    S = fresh(); close(); go("start");
+  });
+  const legend = [["Not started", "transparent;border:1.5px solid var(--line-2)"], ["Answered", "var(--panel-2)"], ["Correct", "var(--cyan)"], ["Partly", "var(--amber)"], ["Wrong", "var(--coral)"], ["Essay written", "transparent;border:1.5px solid var(--amber)"]];
+  const drawer = el("div", { class: "drawer", role: "dialog", "aria-modal": "true", "aria-label": "Question map" },
+    el("div", { class: "drawer-in" },
+      el("div", { class: "drawer-hd" }, el("h2", { text: "Question map" }), el("button", { class: "btn ghost", type: "button", style: "padding:10px 14px", onclick: () => close(), text: "Close" })),
+      el("div", { class: "legend" }, legend.map(([n, bg]) => el("span", null, el("i", { style: "background:" + bg }), n))),
+      ROUNDS.map((r, ri) => el("div", { class: "mapgrp" },
+        el("p", { class: "t", text: "Round " + (ri + 1) + " · " + r.title }),
+        el("div", { class: "cells" }, roundScreens(ri).map((i) => el("button", {
+          class: "cell " + screenState(i) + (i === here ? " here" : ""), type: "button", "aria-label": idLabel(SCREENS[i]),
+          text: idLabel(SCREENS[i]).split("–")[0], onclick: () => { close(); go("q:" + i); } }))))),
+      el("button", { class: "btn primary wide", type: "button", onclick: () => { close(); go(S.sent ? "result" : "finish"); } }, S.sent ? "My result" : "Go to the finish line", el("span", { svg: ICON.arrow })),
+      copyBtn, copyNote,
+      resetBtn));
+  document.body.append(scrim, drawer);
+  drawer.querySelector("button").focus();
+  drawer.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+}
+
+/* ---------- answers found on El Bashmohandes's copy ---------- */
+/* ---------- navigation ---------- */
+function viewFor(v) {
+  if (!S.name && v !== "start") v = S.view = "start";
+  if (v === "start") return viewStart();
+  if (v.startsWith("round:")) return viewRound(Number(v.slice(6)));
+  if (v.startsWith("q:")) return viewScreen(Math.max(0, Math.min(SCREENS.length - 1, Number(v.slice(2)))));
+  if (v === "result" && S.sent) return viewResult();
+  return viewFinish();
+}
+function render(scrollTop) {
+  const v = viewFor(S.view);
+  $("#view").replaceChildren(v.node);
+  const bar = $("#actions");
+  const acts = (v.actions || []).filter(Boolean);
+  bar.hidden = acts.length === 0;
+  $("#actionsIn").replaceChildren(...acts);
+  renderHud();
+  if (scrollTop) window.scrollTo(0, 0);
+}
+function go(view) { saveNow(); S.view = view; save(); render(true); }
+
+document.addEventListener("keydown", (e) => {
+  const tag = (e.target.tagName || "").toLowerCase();
+  if (tag === "textarea" || tag === "input" || document.querySelector(".drawer")) return;
+  if (!S.view.startsWith("q:")) return;
+  const i = Number(S.view.slice(2)), s = SCREENS[i];
+  if ((s.type === "mcq" && /^[a-d]$/i.test(e.key)) || (s.type === "tf" && /^[tf]$/i.test(e.key))) {
+    const idx = s.type === "mcq" ? "abcd".indexOf(e.key.toLowerCase()) : e.key.toLowerCase() === "t" ? 0 : 1;
+    const b = document.querySelectorAll("#view .opt")[idx]; if (b && !b.disabled) b.click();
+  } else if (e.key === "Enter") {
+    const main = document.querySelector("#actionsIn .btn:last-child"); if (main && !main.disabled) { e.preventDefault(); main.click(); }
+  }
+});
+$("#mapBtn").addEventListener("click", openMap);
+render(false);
+
+/* The page can be closed at any moment, so write the last keystrokes down before the phone takes it away. */
+addEventListener("pagehide", () => saveNow());
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveNow(); });
+/* Ask the browser to keep this site's storage instead of clearing it when it tidies up. */
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+
+</script>
+</body>
+</html>
